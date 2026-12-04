@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <!-- Before the stylesheet: applies the saved light/dark choice and marks JS as on, so nothing flashes or shifts. -->
+  <script>(function(d){d.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t)}catch(e){}})(document.documentElement)</script>
+  <title>Małopolska Federacja Sportu – szkolenie i współzawodnictwo młodzieży</title>
+  <meta name="description" content="Małopolska Federacja Sportu (dawniej MZSKF) zrzesza 41 związków i klubów sportowych. Druki 2026, regulaminy, wyniki, aktualności i kontakt z biurem w Krakowie.">
+  <!-- Design proposal: keep it out of search engines until it replaces the official site. -->
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#0e2f28">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Małopolska Federacja Sportu">
+  <meta property="og:locale" content="pl_PL">
+  <meta property="og:title" content="Małopolska Federacja Sportu – szkolenie i współzawodnictwo młodzieży">
+  <meta property="og:description" content="Druki 2026, regulaminy, wyniki, aktualności i kontakt z biurem federacji w Krakowie.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@500..800&amp;family=Sofia+Sans:wght@400..900&amp;display=swap">
+  <link rel="stylesheet" href="styles.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SportsOrganization",
+    "name": "Małopolska Federacja Sportu",
+    "alternateName": ["MFS", "Małopolski Związek Stowarzyszeń Kultury Fizycznej", "MZSKF"],
+    "description": "Stowarzyszenie prowadzące szkolenie i współzawodnictwo sportowe dzieci i młodzieży uzdolnionej w województwie małopolskim. Zrzesza okręgowe związki sportowe i kluby.",
+    "foundingDate": "1999",
+    "taxID": "675-12-19-067",
+    "email": "mfs@mfs.malopolska.pl",
+    "telephone": "+48 504 244 576",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "ul. Śląska 5/1",
+      "postalCode": "30-003",
+      "addressLocality": "Kraków",
+      "addressRegion": "małopolskie",
+      "addressCountry": "PL"
+    },
+    "openingHours": "Mo-Fr 08:00-16:00",
+    "areaServed": "Województwo małopolskie"
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Czy MZSKF i Małopolska Federacja Sportu to ta sama organizacja?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Tak. Od 12 grudnia 2025 r. Małopolski Związek Stowarzyszeń Kultury Fizycznej działa jako Małopolska Federacja Sportu i kontynuuje jego działalność. Nowy statut członkowie przyjęli 15 listopada 2025 r." }
+      },
+      {
+        "@type": "Question",
+        "name": "Jakie dane wpisać na fakturze?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Małopolska Federacja Sportu, ul. Śląska 5/1, 30-003 Kraków, NIP 675-12-19-067. Te dane obowiązują od 12 grudnia 2025 r." }
+      },
+      {
+        "@type": "Question",
+        "name": "Gdzie wysłać dokumentację do akcji szkoleniowych?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Na adres szkolenie@mfs.malopolska.pl. Dokumentację przyjmuje i konsultuje pion szkolenia, tel. 504 244 576." }
+      },
+      {
+        "@type": "Question",
+        "name": "Kiedy biuro przyjmuje interesantów?",
+        "acceptedAnswer": { "@type": "Answer", "text": "Biuro jest czynne od poniedziałku do piątku w godz. 8:00–16:00. Poniedziałek jest dniem pracy wewnętrznej bez przyjmowania stron, więc z wizytą przyjdź od wtorku do piątku." }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Przejdź do treści</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="./" aria-label="Małopolska Federacja Sportu – strona główna">
+        <svg class="brand-mark" viewBox="0 0 46 40" width="46" height="40" aria-hidden="true">
+          <path d="M4 34 12 6h5L9 34z" fill="#8ac02a"/>
+          <path d="M13 34 21 6h5l-8 28z" fill="#ffc700"/>
+          <path d="M22 34 30 6h5l-8 28z" fill="#2ec0f0"/>
+          <path d="M31 34 39 6h5l-8 28z" fill="#e6007e"/>
+        </svg>
+        <span class="brand-name"><span>Małopolska</span> <span>Federacja Sportu</span></span>
+      </a>
+      <nav id="site-nav" aria-label="Główna">
+        <a href="#zadania">Zadania</a>
+        <a href="#dokumenty">Dokumenty</a>
+        <a href="#aktualnosci">Aktualności</a>
+        <a href="#czlonkowie">Członkowie</a>
+        <a href="#federacja">Federacja</a>
+        <a class="btn btn--small" href="#kontakt">Kontakt</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="icon-btn theme-toggle" aria-label="Tryb ciemny" aria-pressed="false">
+          <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg>
+        </button>
+        <button type="button" class="icon-btn menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="site-nav">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <h1 id="hero-title">Szkolenie i współzawodnictwo sportowe młodzieży w&nbsp;Małopolsce</h1>
+          <p class="lead">Małopolska Federacja Sportu z siedzibą w Krakowie zrzesza 41 okręgowych związków sportowych i klubów. Prowadzimy szkolenie kadr wojewódzkich i przygotowujemy reprezentantów Małopolski do zawodów finałowych systemu sportu młodzieżowego.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#dokumenty">Druki i zasady na 2026 r.</a>
+            <a class="btn btn--ghost" href="#kontakt">Kontakt z biurem</a>
+          </div>
+          <p class="hero-note">Do 11 grudnia 2025 r. działaliśmy jako Małopolski Związek Stowarzyszeń Kultury Fizycznej (MZSKF).</p>
+        </div>
+      <figure class="map">
+        <svg class="map-svg" viewBox="0 0 645 560" role="img" aria-labelledby="map-title map-desc">
+          <title id="map-title">Siedziby członków federacji na schematycznej mapie Małopolski</title>
+          <desc id="map-desc">Kraków: 30 członków. Nowy Targ, Oświęcim, Nowy Sącz i Zakopane: po 2. Kościelisko, Myślenice i Krynica-Zdrój: po 1. Limanowa: miejsce Szkolenia 2026.</desc>
+          <defs>
+            <path id="m-blob" d="M-60-20C-50-45-10-52 25-40C55-30 70-5 58 20C46 42 10 48-20 40C-50 32-70 5-60-20Z"/>
+          </defs>
+          <rect class="map-bg" width="645" height="560"/>
+          <path class="map-grid" d="M12.9 0V560M270.9 0V560M528.9 0V560M0 20H645M0 220H645M0 420H645"/>
+          <g class="map-grid-labels">
+            <text x="18" y="15">19°E</text><text x="276" y="15">20°E</text><text x="534" y="15">21°E</text>
+            <text x="639" y="214" text-anchor="end">50°N</text><text x="639" y="414" text-anchor="end">49,5°N</text>
+          </g>
+          <g class="map-contours">
+            <g transform="translate(271 552)">
+              <use href="#m-blob" transform="scale(2.8 1.8)"/>
+              <use href="#m-blob" transform="scale(2.3 1.45) rotate(-6)"/>
+              <use href="#m-blob" transform="scale(1.8 1.12) rotate(-10)"/>
+              <use href="#m-blob" transform="scale(1.3 .8) rotate(-14)"/>
+              <use href="#m-blob" transform="scale(.8 .5) rotate(-18)"/>
+              <use href="#m-blob" transform="scale(.35 .22) rotate(-22)"/>
+            </g>
+            <g transform="translate(163 392) rotate(18)">
+              <use href="#m-blob" transform="scale(1.1 .8)"/>
+              <use href="#m-blob" transform="scale(.8 .58) rotate(-8)"/>
+              <use href="#m-blob" transform="scale(.5 .36) rotate(-16)"/>
+              <use href="#m-blob" transform="scale(.22 .16)"/>
+            </g>
+            <g transform="translate(320 396) rotate(-12)">
+              <use href="#m-blob" transform="scale(1 .7)"/>
+              <use href="#m-blob" transform="scale(.7 .5) rotate(8)"/>
+              <use href="#m-blob" transform="scale(.4 .28) rotate(14)"/>
+            </g>
+            <g transform="translate(468 506) rotate(8)">
+              <use href="#m-blob" transform="scale(.9 .6)"/>
+              <use href="#m-blob" transform="scale(.55 .38) rotate(10)"/>
+              <use href="#m-blob" transform="scale(.25 .17) rotate(16)"/>
+            </g>
+          </g>
+          <g class="map-rivers">
+            <path d="M0 222C30 218 50 210 67 212S120 232 150 228 210 206 255 202 330 188 400 160 480 118 555 82 620 30 645 20"/>
+            <path d="M262 560C266 520 272 470 279 434S320 452 360 450 410 440 426 410 450 380 449 368 446 320 447 300 458 250 464 240 480 170 488 116"/>
+          </g>
+          <g class="map-river-labels"><text x="92" y="250">Wisła</text><text x="318" y="480">Dunajec</text></g>
+          <g class="map-places">
+            <g class="place place--big"><circle cx="255" cy="196" r="26"/><text class="place-count" x="255" y="203">30</text><text class="place-name" x="290" y="176">Kraków</text></g>
+            <g class="place"><circle cx="67" cy="208" r="8"/><text class="place-name" x="67" y="186" text-anchor="middle">Oświęcim <tspan>2</tspan></text></g>
+            <g class="place"><circle cx="255" cy="288" r="7"/><text class="place-name" x="270" y="294">Myślenice <tspan>1</tspan></text></g>
+            <g class="place"><circle cx="449" cy="372" r="8"/><text class="place-name" x="464" y="378">Nowy Sącz <tspan>2</tspan></text></g>
+            <g class="place"><circle cx="519" cy="452" r="7"/><text class="place-name" x="519" y="482" text-anchor="middle">Krynica-Zdrój <tspan>1</tspan></text></g>
+            <g class="place"><circle cx="279" cy="428" r="8"/><text class="place-name" x="294" y="422">Nowy Targ <tspan>2</tspan></text></g>
+            <g class="place"><circle cx="262" cy="500" r="8"/><text class="place-name" x="277" y="506">Zakopane <tspan>2</tspan></text></g>
+            <g class="place"><circle cx="238" cy="508" r="7"/><text class="place-name" x="224" y="514" text-anchor="end">Kościelisko <tspan>1</tspan></text></g>
+            <g class="place place--event"><rect x="372" y="333" width="14" height="14" transform="rotate(45 379 340)"/><text class="place-name" x="362" y="336" text-anchor="end">Limanowa</text><text class="place-note" x="362" y="356" text-anchor="end">Szkolenie 2026</text></g>
+          </g>
+        </svg>
+        <figcaption>Siedziby 41 związków i klubów członkowskich. Schemat, położenie przybliżone.</figcaption>
+      </figure>
+      </div>
+      <div class="wrap">
+        <aside class="desk" aria-labelledby="desk-title">
+          <h2 id="desk-title">Dla trenerów koordynatorów</h2>
+          <dl>
+            <div>
+              <dt>Dokumentacja do akcji</dt>
+              <dd><a href="mailto:szkolenie@mfs.malopolska.pl">szkolenie@mfs.malopolska.pl</a></dd>
+            </div>
+            <div>
+              <dt>Pion szkolenia</dt>
+              <dd><a href="tel:+48504244576">504 244 576</a></dd>
+            </div>
+            <div>
+              <dt>Biuro, ul. Śląska 5/1</dt>
+              <dd>pon.–pt. 8:00–16:00<br><span class="muted">W poniedziałek bez przyjmowania stron</span></dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </section>
+
+    <section class="block" aria-labelledby="faktury-title">
+      <div class="wrap">
+        <div class="notice">
+          <div>
+            <h2 id="faktury-title">Faktury wystawiaj na Małopolską Federację Sportu</h2>
+            <p>Od 12 grudnia 2025 r. wszystkie faktury wystawiamy i przyjmujemy na nową nazwę stowarzyszenia. Numer NIP się nie zmienił.</p>
+          </div>
+          <div class="notice-data">
+            <address id="invoice-data">Małopolska Federacja Sportu<br>ul. Śląska 5/1, 30-003 Kraków<br>NIP 675-12-19-067</address>
+            <button type="button" class="btn btn--small btn--ghost copy-btn" data-copy="invoice-data">Kopiuj dane do faktury</button>
+            <p class="copy-status" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="zadania" class="block" aria-labelledby="zadania-title">
+      <div class="wrap">
+        <div class="block-head">
+          <h2 id="zadania-title">Co robimy</h2>
+          <p>Realizujemy zadania dofinansowane ze środków publicznych: z Funduszu Rozwoju Kultury Fizycznej, którym dysponuje Minister Sportu i Turystyki, oraz z budżetu Województwa Małopolskiego.</p>
+        </div>
+        <ul class="programs">
+          <li class="program program--green">
+            <p class="program-code">KWM</p>
+            <h3>Kadra wojewódzka młodzików</h3>
+            <p>Szkolenie i współzawodnictwo najmłodszych zawodników kadry wojewódzkiej. Co roku ustalamy limity i stawki dofinansowania akcji szkoleniowych.</p>
+            <a href="https://www.mzskf.krakow.pl/wordpress/druki/druki/">Druki KWM</a>
+          </li>
+          <li class="program program--blue">
+            <p class="program-code">KWJm, KWJ, KWMłd</p>
+            <h3>Kadry juniorów młodszych, juniorów i młodzieżowców</h3>
+            <p>Szkolenie zawodników kadr wojewódzkich w starszych kategoriach wieku, z osobnym podziałem limitów i stawek dofinansowania.</p>
+            <a href="https://www.mzskf.krakow.pl/wordpress/druki/druki-kwjm-kwj-kwmld/">Druki KWJm, KWJ i KWMłd</a>
+          </li>
+          <li class="program program--magenta">
+            <p class="program-code">SSM</p>
+            <h3>System sportu młodzieżowego</h3>
+            <p>Przygotowanie i udział reprezentantów województwa małopolskiego w zawodach finałowych, z dofinansowaniem z dotacji Województwa Małopolskiego.</p>
+            <a href="https://www.mzskf.krakow.pl/wordpress/druki/druki-ssm/">Druki SSM</a>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="dokumenty" class="block block--alt" aria-labelledby="dokumenty-title">
+      <div class="wrap">
+        <div class="block-head">
+          <h2 id="dokumenty-title">Dokumenty</h2>
+          <p>Zasady, druki i regulaminy na 2026 r. Zanim zaplanujesz akcję, przeczytaj zasady prowadzenia dokumentacji merytorycznej i finansowej.</p>
+        </div>
+        <div class="docs">
+          <div class="doc-group">
+            <h3>Szkolenie i rozliczenia</h3>
+            <ul class="doc-list">
+              <li><a href="https://www.mzskf.krakow.pl/wordpress/druki/"><span class="mark"></span>Zasady prowadzenia dokumentacji w 2026 r.</a></li>
+              <li><a href="https://www.mzskf.krakow.pl/wordpress/druki/druki/"><span class="mark mark--green"></span>Druki KWM</a></li>
+              <li><a href="https://www.mzskf.krakow.pl/wordpress/druki/druki-kwjm-kwj-kwmld/"><span class="mark mark--blue"></span>Druki KWJm, KWJ i KWMłd</a></li>
+              <li><a href="https://www.mzskf.krakow.pl/wordpress/druki/druki-ssm/"><span class="mark mark--magenta"></span>Druki SSM</a></li>
+              <li><a href="https://www.mzskf.krakow.pl/wordpress/wp-content/uploads/wykaz/wykaz_akcji_ze_szkoleniowcami.pdf"><span class="mark"></span>Wykaz akcji jednostkowych z kadrą trenerską <span class="filetype">PDF</span></a></li>
+            </ul>
+          </div>
+          <div class="doc-group">
+            <h3>Współzawodnictwo</h3>
+            <ul class="doc-list">
+              <li><a href="https://www.mzskf.krakow.pl/wordpress/regulaminy/"><span class="mark"></span>Regulaminy współzawodnictwa młodzieży uzdolnionej sportowo</a></li>
+              <li><a href="https://www.mzskf.krakow.pl/wordpress/wyniki/"><span class="mark"></span>Wyniki współzawodnictwa dzieci i młodzieży</a></li>
+              <li><a href="https://www.mzskf.krakow.pl/wordpress/statut/"><span class="mark"></span>Statut MFS</a></li>
+            </ul>
+          </div>
+          <div class="doc-group">
+            <h3>RODO</h3>
+            <ul class="doc-list">
+              <li><a href="https://www.mzskf.krakow.pl/wordpress/wp-content/uploads/druki/rodo/oswiadczenie-rodo-zawodnik.pdf"><span class="mark"></span>Oświadczenie RODO – zawodnik <span class="filetype">PDF</span></a></li>
+              <li><a href="https://www.mzskf.krakow.pl/wordpress/wp-content/uploads/druki/rodo/oswiadczenie-rodo-szkoleniowca.pdf"><span class="mark"></span>Oświadczenie RODO – szkoleniowiec <span class="filetype">PDF</span></a></li>
+              <li><a href="https://www.mzskf.krakow.pl/wordpress/wp-content/uploads/druki/rodo/klauzula-informacyjna-rodo-ogolna.pdf"><span class="mark"></span>Klauzula informacyjna – ogólna <span class="filetype">PDF</span></a></li>
+              <li><a href="https://www.mzskf.krakow.pl/wordpress/wp-content/uploads/druki/rodo/klauzula-informacyjna-rodo-do-zadan.pdf"><span class="mark"></span>Klauzula informacyjna realizowanych zadań <span class="filetype">PDF</span></a></li>
+              <li><a href="https://www.mzskf.krakow.pl/wordpress/wp-content/uploads/druki/rodo/klauzula-informacyjna-rodo-zadania-um.pdf"><span class="mark"></span>Klauzula – zadania Województwa Małopolskiego <span class="filetype">PDF</span></a></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="szkolenie" class="block block--inverse" aria-labelledby="szkolenie-title">
+      <div class="wrap training">
+        <div>
+          <h2 id="szkolenie-title">Coroczne szkolenie trenerów</h2>
+          <p class="training-lead">Największe coroczne spotkanie małopolskiego środowiska sportu młodzieżowego. Wymieniamy doświadczenia, podsumowujemy sezon i przedstawiamy plany na kolejny rok.</p>
+          <p class="training-when"><span class="training-label">Ostatnia edycja</span>
+            <time datetime="2026-10-23">23–25 października 2026</time>
+            <span class="training-place">Limanova Hotel, ul. Sikorskiego 28, Limanowa</span>
+          </p>
+          <p>Obecność trenerów koordynatorów jest obowiązkowa.</p>
+          <a class="link-strong" href="https://www.mzskf.krakow.pl/wordpress/2026/09/15/szkolenie-2026/">Przeczytaj o Szkoleniu 2026</a>
+        </div>
+        <div>
+          <h3>W programie</h3>
+          <ul class="topics">
+            <li>Programy szkoleniowe i doskonalenie treningu</li>
+            <li>Psychologia sportu</li>
+            <li>Żywienie i dozwolone wspomaganie</li>
+            <li>Problematyka dopingu w sporcie</li>
+            <li>Profilaktyka kontuzji i opieka fizjoterapeutyczna</li>
+            <li>Organizacja szkolenia</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="aktualnosci" class="block" aria-labelledby="aktualnosci-title">
+      <div class="wrap">
+        <div class="block-head block-head--row">
+          <h2 id="aktualnosci-title">Aktualności</h2>
+          <a href="https://www.mzskf.krakow.pl/wordpress/">Wszystkie wpisy</a>
+        </div>
+        <ol class="news">
+          <li>
+            <time datetime="2026-11-04"><span class="day">4</span> <span class="month">listopada 2026</span></time>
+            <div>
+              <h3><a href="https://www.mzskf.krakow.pl/wordpress/2026/11/04/nie-zyje-krzysztof-koniusz/">Nie żyje Krzysztof Koniusz</a></h3>
+              <p>Wicemistrz świata w szabli z 1986 roku.</p>
+            </div>
+          </li>
+          <li>
+            <time datetime="2026-09-15"><span class="day">15</span> <span class="month">września 2026</span></time>
+            <div>
+              <h3><a href="https://www.mzskf.krakow.pl/wordpress/2026/09/15/szkolenie-2026/">Szkolenie 2026</a></h3>
+              <p>23–25 października w Limanowej. Program ramowy i druk potwierdzenia udziału.</p>
+            </div>
+          </li>
+          <li>
+            <time datetime="2026-06-11"><span class="day">11</span> <span class="month">czerwca 2026</span></time>
+            <div>
+              <h3><a href="https://www.mzskf.krakow.pl/wordpress/2026/06/11/wakacje-2026-harmonogram-skladania-dokumentacji-na-akcje/">Wakacje 2026 – harmonogram składania dokumentacji na akcje</a></h3>
+              <p>Terminy składania kompletnej dokumentacji na wakacyjne akcje szkoleniowe.</p>
+            </div>
+          </li>
+          <li>
+            <time datetime="2025-12-29"><span class="day">29</span> <span class="month">grudnia 2025</span></time>
+            <div>
+              <h3><a href="https://www.mzskf.krakow.pl/wordpress/2025/12/29/harmonogram-skladania-dokumentacji-2026/">Harmonogram i zmiany KW i SSM 2026</a></h3>
+              <p>Przyjęty harmonogram składania dokumentacji do zadań realizowanych w 2026 roku.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="czlonkowie" class="block block--alt" aria-labelledby="czlonkowie-title">
+      <div class="wrap">
+        <div class="block-head members-head">
+          <div>
+            <h2 id="czlonkowie-title">41 członków w całej Małopolsce</h2>
+            <p>Zrzeszamy okręgowe związki sportowe oraz kluby wiodące, które nie mają macierzystego okręgowego związku sportowego.</p>
+          </div>
+          <div class="members-search">
+            <label for="members-q">Szukaj dyscypliny, związku lub miejscowości</label>
+            <input id="members-q" type="search" autocomplete="off" placeholder="np. judo, Zakopane">
+            <p id="members-status" class="muted" role="status" aria-live="polite"></p>
+          </div>
+        </div>
+        <div class="member-groups" id="members-list">
+          <section class="member-group member-group--big" aria-label="Kraków">
+            <h3>Kraków <span class="count">30</span></h3>
+            <ul>
+              <li class="member"><strong>Akrobatyka sportowa</strong> <span>Małopolski Związek Akrobatyki Sportowej</span></li>
+              <li class="member"><strong>Badminton</strong> <span>Krakowski Okręgowy Związek Badmintona</span></li>
+              <li class="member"><strong>Boks</strong> <span>Małopolski Związek Bokserski</span></li>
+              <li class="member"><strong>Brydż sportowy</strong> <span>Małopolski Związek Brydża Sportowego</span></li>
+              <li class="member"><strong>Gimnastyka</strong> <span>Okręgowy Związek Gimnastyczny w Krakowie</span></li>
+              <li class="member"><strong>Jeździectwo</strong> <span>Małopolski Związek Jeździecki</span></li>
+              <li class="member"><strong>Judo</strong> <span>Krakowski Okręgowy Związek Judo</span></li>
+              <li class="member"><strong>Ju-jitsu</strong> <span>Małopolski Związek Ju-Jitsu</span></li>
+              <li class="member"><strong>Kajakarstwo</strong> <span>Małopolski Związek Kajakowy</span></li>
+              <li class="member"><strong>Karate</strong> <span>Małopolski Okręgowy Związek Karate</span></li>
+              <li class="member"><strong>Karate tradycyjne</strong> <span>Małopolski Związek Karate Tradycyjnego</span></li>
+              <li class="member"><strong>Kolarstwo</strong> <span>Małopolski Związek Kolarski</span></li>
+              <li class="member"><strong>Koszykówka</strong> <span>Krakowski Okręgowy Związek Koszykówki</span></li>
+              <li class="member"><strong>Lekkoatletyka</strong> <span>Małopolski Okręgowy Związek Lekkiej Atletyki</span></li>
+              <li class="member"><strong>Łucznictwo</strong> <span>Małopolski Związek Łuczniczy</span></li>
+              <li class="member"><strong>Orientacja sportowa</strong> <span>Małopolski Związek Orientacji Sportowej</span></li>
+              <li class="member"><strong>Piłka nożna</strong> <span>Małopolski Związek Piłki Nożnej</span></li>
+              <li class="member"><strong>Piłka ręczna</strong> <span>Małopolski Związek Piłki Ręcznej</span></li>
+              <li class="member"><strong>Piłka siatkowa</strong> <span>Małopolski Związek Piłki Siatkowej</span></li>
+              <li class="member"><strong>Pływanie</strong> <span>Małopolski Okręgowy Związek Pływacki</span></li>
+              <li class="member"><strong>Rugby</strong> <span>Małopolski Okręgowy Związek Rugby</span></li>
+              <li class="member"><strong>Strzelectwo sportowe</strong> <span>Małopolski Związek Strzelectwa Sportowego w Krakowie</span></li>
+              <li class="member"><strong>Szachy</strong> <span>Małopolski Związek Szachowy</span></li>
+              <li class="member"><strong>Szermierka</strong> <span>Małopolski Okręgowy Związek Szermierczy</span></li>
+              <li class="member"><strong>Taekwon-do</strong> <span>Krakowska Akademia Taekwon-do</span></li>
+              <li class="member"><strong>Tenis</strong> <span>Małopolski Związek Tenisowy</span></li>
+              <li class="member"><strong>Tenis stołowy</strong> <span>Krakowski Okręgowy Związek Tenisa Stołowego</span></li>
+              <li class="member"><strong>Wioślarstwo</strong> <span>Okręgowy Związek Towarzystw Wioślarskich</span></li>
+              <li class="member"><strong>Żeglarstwo</strong> <span>Krakowski Okręgowy Związek Żeglarski</span></li>
+              <li class="member"><strong>Klub sportowy</strong> <span>Klub Sportowy Sportwise</span></li>
+            </ul>
+          </section>
+          <section class="member-group" aria-label="Nowy Sącz">
+            <h3>Nowy Sącz <span class="count">2</span></h3>
+            <ul>
+              <li class="member"><strong>Kajakarstwo</strong> <span>Nowosądecki Okręgowy Związek Kajakowy</span></li>
+              <li class="member"><strong>Saneczkarstwo</strong> <span>Małopolski Okręgowy Związek Sportów Saneczkowych</span></li>
+            </ul>
+          </section>
+          <section class="member-group" aria-label="Nowy Targ">
+            <h3>Nowy Targ <span class="count">2</span></h3>
+            <ul>
+              <li class="member"><strong>Hokej na lodzie</strong> <span>Małopolski Związek Hokeja na Lodzie</span></li>
+              <li class="member"><strong>Unihokej</strong> <span>Małopolski Okręgowy Związek Unihokeja</span></li>
+            </ul>
+          </section>
+          <section class="member-group" aria-label="Oświęcim">
+            <h3>Oświęcim <span class="count">2</span></h3>
+            <ul>
+              <li class="member"><strong>Hokej na lodzie</strong> <span>Uczniowski Klub Hokejowy Unia Oświęcim</span></li>
+              <li class="member"><strong>Łyżwiarstwo figurowe</strong> <span>Małopolski Okręgowy Związek Łyżwiarstwa Figurowego</span></li>
+            </ul>
+          </section>
+          <section class="member-group" aria-label="Zakopane">
+            <h3>Zakopane <span class="count">2</span></h3>
+            <ul>
+              <li class="member"><strong>Łyżwiarstwo szybkie</strong> <span>Okręgowy Związek Łyżwiarstwa Szybkiego</span></li>
+              <li class="member"><strong>Narciarstwo</strong> <span>Tatrzański Związek Narciarski</span></li>
+            </ul>
+          </section>
+          <section class="member-group" aria-label="Kościelisko">
+            <h3>Kościelisko <span class="count">1</span></h3>
+            <ul>
+              <li class="member"><strong>Biathlon</strong> <span>Biathlonowy Klub Sportowy Wojsko Polskie Kościelisko</span></li>
+            </ul>
+          </section>
+          <section class="member-group" aria-label="Krynica-Zdrój">
+            <h3>Krynica-Zdrój <span class="count">1</span></h3>
+            <ul>
+              <li class="member"><strong>Klub sportowy</strong> <span>Uczniowski Klub Sportowy Arcus Krynica</span></li>
+            </ul>
+          </section>
+          <section class="member-group" aria-label="Myślenice">
+            <h3>Myślenice <span class="count">1</span></h3>
+            <ul>
+              <li class="member"><strong>Zapasy</strong> <span>Małopolski Okręgowy Związek Zapaśniczy</span></li>
+            </ul>
+          </section>
+        </div>
+        <p class="members-empty" hidden></p>
+      </div>
+    </section>
+
+    <section id="federacja" class="block" aria-labelledby="federacja-title">
+      <div class="wrap">
+        <div class="block-head">
+          <h2 id="federacja-title">O federacji</h2>
+          <p>Od 1999 roku prowadzimy działalność statutową w zakresie szkolenia i współzawodnictwa sportowego dzieci i młodzieży uzdolnionej w wybranych dyscyplinach sportu.</p>
+        </div>
+        <div class="about">
+          <div>
+            <h3>Od MZSKF do MFS</h3>
+            <ol class="timeline">
+              <li><time datetime="1999">1999</time><p>Po reformie administracyjnej państwa powstaje Małopolski Związek Stowarzyszeń Kultury Fizycznej z siedzibą w Krakowie.</p></li>
+              <li><time datetime="2023-12-15">15.12.2023</time><p>Członkowie wybierają władze siódmej kadencji.</p></li>
+              <li><time datetime="2025-11-15">15.11.2025</time><p>Członkowie przyjmują nowy statut.</p></li>
+              <li><time datetime="2025-12-12">12.12.2025</time><p>Stowarzyszenie działa jako Małopolska Federacja Sportu i kontynuuje działalność MZSKF.</p></li>
+            </ol>
+          </div>
+          <div class="board">
+            <h3>Władze VII kadencji</h3>
+            <p class="muted">Wybrane 15 grudnia 2023 r.</p>
+            <h4>Zarząd</h4>
+            <dl>
+              <div><dt>Prezes Zarządu</dt><dd>Jerzy Janczy</dd></div>
+              <div><dt>Zastępca Prezesa</dt><dd>Zbigniew Klęk</dd></div>
+              <div><dt>Zastępca Prezesa</dt><dd>Dariusz Pomykalski</dd></div>
+              <div><dt>Sekretarz</dt><dd>Kamila Kałużna-Turcza</dd></div>
+              <div><dt>Członkowie</dt><dd>Edward Przybyła<br>Grzegorz Sobczyk<br>Włodzimierz Urbańczyk</dd></div>
+            </dl>
+            <h4>Komisja Rewizyjna</h4>
+            <dl>
+              <div><dt>Przewodniczący</dt><dd>Jarosław Jarząb</dd></div>
+              <div><dt>Członkowie</dt><dd>Małgorzata Tokarz<br>Jacek Pietruszka</dd></div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Every <summary> here must match a Question "name" in the FAQPage JSON-LD above, with the same answer. -->
+    <section id="pytania" class="block block--alt" aria-labelledby="pytania-title">
+      <div class="wrap faq">
+        <h2 id="pytania-title">Najczęstsze pytania</h2>
+        <div>
+          <details>
+            <summary>Czy MZSKF i Małopolska Federacja Sportu to ta sama organizacja?</summary>
+            <p>Tak. Od 12 grudnia 2025 r. Małopolski Związek Stowarzyszeń Kultury Fizycznej działa jako Małopolska Federacja Sportu i kontynuuje jego działalność. Nowy statut członkowie przyjęli 15 listopada 2025 r.</p>
+          </details>
+          <details>
+            <summary>Jakie dane wpisać na fakturze?</summary>
+            <p>Małopolska Federacja Sportu, ul. Śląska 5/1, 30-003 Kraków, NIP 675-12-19-067. Te dane obowiązują od 12 grudnia 2025 r.</p>
+          </details>
+          <details>
+            <summary>Gdzie wysłać dokumentację do akcji szkoleniowych?</summary>
+            <p>Na adres <a href="mailto:szkolenie@mfs.malopolska.pl">szkolenie@mfs.malopolska.pl</a>. Dokumentację przyjmuje i konsultuje pion szkolenia, tel. <a href="tel:+48504244576">504 244 576</a>.</p>
+          </details>
+          <details>
+            <summary>Kiedy biuro przyjmuje interesantów?</summary>
+            <p>Biuro jest czynne od poniedziałku do piątku w godz. 8:00–16:00. Poniedziałek jest dniem pracy wewnętrznej bez przyjmowania stron, więc z wizytą przyjdź od wtorku do piątku.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="kontakt" class="block" aria-labelledby="kontakt-title">
+      <div class="wrap">
+        <div class="block-head">
+          <h2 id="kontakt-title">Kontakt</h2>
+        </div>
+        <div class="contact">
+          <div class="contact-main">
+            <address>
+              <strong>Małopolska Federacja Sportu</strong><br>
+              ul. Śląska 5/1<br>
+              30-003 Kraków
+            </address>
+            <p><a href="https://www.google.com/maps/search/?api=1&amp;query=ul.+%C5%9Al%C4%85ska+5%2F1%2C+30-003+Krak%C3%B3w">Pokaż na mapie</a></p>
+            <dl class="contact-list">
+              <div><dt>Telefon (także SMS i MMS)</dt><dd><a href="tel:+48504244576">504 244 576</a></dd></div>
+              <div><dt>Sprawy ogólne</dt><dd><a href="mailto:mfs@mfs.malopolska.pl">mfs@mfs.malopolska.pl</a></dd></div>
+              <div><dt>Dokumentacja do zadań i akcji</dt><dd><a href="mailto:szkolenie@mfs.malopolska.pl">szkolenie@mfs.malopolska.pl</a></dd></div>
+              <div><dt>Godziny pracy biura</dt><dd>pon.–pt. 8:00–16:00<br><span class="muted">Poniedziałek to dzień pracy wewnętrznej, bez przyjmowania stron.</span></dd></div>
+              <div><dt>NIP</dt><dd>675-12-19-067</dd></div>
+            </dl>
+          </div>
+
+          <div class="people">
+            <div class="team team--blue">
+              <h3>Pion szkolenia</h3>
+              <p class="team-reach"><a href="tel:+48504244576">504 244 576</a> <a href="mailto:szkolenie@mfs.malopolska.pl">szkolenie@mfs.malopolska.pl</a></p>
+              <ul>
+                <li><strong>Grzegorz Sobczyk</strong><span>Szkolenie i współzawodnictwo kadr wojewódzkich</span><span class="muted">pon.–pt. 8:30–15:30</span></li>
+                <li><strong>Anna Karnia-Biskupska</strong><span>Szkolenie i współzawodnictwo kadr wojewódzkich</span><span class="muted">pon., śr.–pt. 8:30–15:30</span></li>
+                <li><strong>Edmund Kubisiak</strong><span>System sportu młodzieżowego</span><span class="muted">pon.–czw. 8:30–15:30</span></li>
+              </ul>
+            </div>
+            <div class="team team--green">
+              <h3>Sekretariat</h3>
+              <p class="team-reach"><a href="tel:+48739244577">739 244 577</a> <a href="mailto:info@mfs.malopolska.pl">info@mfs.malopolska.pl</a></p>
+              <ul>
+                <li><strong>Wiktoria Zębala</strong><span>Ewidencja RODO i zaświadczeń lekarskich, zdjęcia z akcji</span><span class="muted">pon.–czw. 8:30–15:30, pt. 8:30–14:00</span></li>
+              </ul>
+            </div>
+            <div class="team team--yellow">
+              <h3>Kadry, przelewy i faktury</h3>
+              <p class="team-reach"><a href="tel:+48739244577">739 244 577</a> <a href="mailto:mfs@mfs.malopolska.pl">mfs@mfs.malopolska.pl</a></p>
+              <ul>
+                <li><strong>Adam Pióro</strong><span>Sprawy kadrowe, przelewy, wystawianie faktur</span><span class="muted">pon.–śr. i pt. 8:30–16:00, czw. 8:30–13:30</span></li>
+              </ul>
+            </div>
+            <div class="team team--magenta">
+              <h3>Księgowość</h3>
+              <p class="team-reach"><a href="tel:+48739244578">739 244 578</a> <a href="mailto:mfs@mfs.malopolska.pl">mfs@mfs.malopolska.pl</a></p>
+              <ul>
+                <li><strong>Katarzyna Godawiec</strong><span>Rozliczenia finansowe, faktury kosztowe</span><span class="muted">pon.–pt. 8:30–15:30</span></li>
+              </ul>
+            </div>
+            <p class="muted people-note">Sekretariat, kadry i księgowość są też dostępne pod numerem 504 244 575 (wew. 21 lub 22).</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="stripe" aria-hidden="true"></div>
+    <div class="wrap footer-inner">
+      <div>
+        <p class="footer-brand">Małopolska Federacja Sportu</p>
+        <p>ul. Śląska 5/1, 30-003 Kraków<br>NIP 675-12-19-067</p>
+      </div>
+      <nav aria-label="Instytucje">
+        <h2 class="footer-title">Instytucje</h2>
+        <ul>
+          <li><a href="https://www.gov.pl/web/sport">Ministerstwo Sportu i Turystyki</a></li>
+          <li><a href="https://www.malopolska.pl/">Województwo Małopolskie</a></li>
+          <li><a href="https://www.olimpijski.pl/">Polski Komitet Olimpijski</a></li>
+          <li><a href="https://www.insp.waw.pl/">Instytut Sportu – Państwowy Instytut Badawczy</a></li>
+        </ul>
+      </nav>
+      <p class="copyright">&copy; <span id="year">2026</span> Małopolska Federacja Sportu</p>
+    </div>
+  </footer>
+
+  <nav class="variant-switch" aria-label="Warianty projektu">
+    <span class="variant-label">Motyw</span>
+    <a href="../" aria-label="Motyw 1: bieżnie">1</a>
+    <a href="./" aria-label="Motyw 2: mapa" aria-current="page">2</a>
+    <a href="../motyw-3/" aria-label="Motyw 3: numer startowy">3</a>
+  </nav>
+  <script src="../js/main.js" defer></script>
+</body>
+</html>
