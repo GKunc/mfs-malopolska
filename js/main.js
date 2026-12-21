@@ -63,21 +63,14 @@
     });
   });
 
-  // Member search: matches discipline, association name or town, ignoring Polish diacritics.
+  // Member search: matches discipline, association name or address, ignoring Polish diacritics.
   const input = document.getElementById('members-q');
   const list = document.getElementById('members-list');
   const status = document.getElementById('members-status');
   const empty = document.querySelector('.members-empty');
   if (input && list && status) {
     const fold = (s) => s.toLowerCase().replace(/ł/g, 'l').normalize('NFD').replace(/[̀-ͯ]/g, '');
-    // Variants group members (.member inside .member-group); the first theme lists them directly.
-    const nodes = list.querySelectorAll('.member').length ? list.querySelectorAll('.member') : list.children;
-    // A grouped list keeps the town in the group heading, so it is searched too.
-    const items = [...nodes].map((li) => {
-      const heading = li.closest('.member-group')?.querySelector('h3');
-      return { li, text: fold(`${li.textContent} ${heading ? heading.textContent : ''}`) };
-    });
-    const groups = list.querySelectorAll('.member-group');
+    const items = [...list.children].map((li) => ({ li, text: fold(li.textContent) }));
     const total = items.length;
     const update = () => {
       const q = fold(input.value.trim());
@@ -87,7 +80,6 @@
         li.hidden = !match;
         if (match) shown += 1;
       });
-      groups.forEach((g) => { g.hidden = !g.querySelector('.member:not([hidden])'); });
       status.textContent = q ? `Wyniki: ${shown} z ${total}` : '';
       if (empty) {
         empty.hidden = shown > 0;

@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <!-- Before the stylesheet: applies the saved light/dark choice and marks JS as on, so nothing flashes or shifts. -->
+  <script>(function(d){d.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t)}catch(e){}})(document.documentElement)</script>
+  <title>Członkowie – Małopolska Federacja Sportu</title>
+  <meta name="description" content="41 związków i klubów członkowskich Małopolskiej Federacji Sportu z adresami siedzib. Wyszukiwarka po dyscyplinie, nazwie i miejscowości.">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#15233b">
+  <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Małopolska Federacja Sportu">
+  <meta property="og:locale" content="pl_PL">
+  <meta property="og:title" content="Członkowie – Małopolska Federacja Sportu">
+  <meta property="og:description" content="41 związków i klubów członkowskich Małopolskiej Federacji Sportu z adresami siedzib. Wyszukiwarka po dyscyplinie, nazwie i miejscowości.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,400..900&amp;display=swap">
+  <link rel="stylesheet" href="../../css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Przejdź do treści</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="../../" aria-label="Małopolska Federacja Sportu – strona główna">
+        <svg class="brand-mark" viewBox="0 0 46 40" width="46" height="40" aria-hidden="true">
+          <path d="M4 34 12 6h5L9 34z" fill="#8ac02a"/>
+          <path d="M13 34 21 6h5l-8 28z" fill="#ffc700"/>
+          <path d="M22 34 30 6h5l-8 28z" fill="#2ec0f0"/>
+          <path d="M31 34 39 6h5l-8 28z" fill="#e6007e"/>
+        </svg>
+        <span class="brand-name"><span>Małopolska</span> <span>Federacja Sportu</span></span>
+      </a>
+      <nav id="site-nav" aria-label="Główna">
+        <a href="../../aktualnosci/">Aktualności</a>
+        <a href="../../druki/">Druki</a>
+        <a href="../../regulaminy/">Regulaminy</a>
+        <a href="../../wyniki/">Wyniki</a>
+        <a href="../../federacja/" class="is-active">Federacja</a>
+        <a class="btn btn--small" href="../../kontakt/">Kontakt</a>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="icon-btn theme-toggle" aria-label="Tryb ciemny" aria-pressed="false">
+          <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg>
+        </button>
+        <button type="button" class="icon-btn menu-toggle" aria-label="Menu" aria-expanded="false" aria-controls="site-nav">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <header class="page-head">
+      <div class="wrap">
+        <nav class="crumbs" aria-label="Jesteś tutaj"><ol><li><a href="../../">Strona główna</a></li><li><a href="../../federacja/">Federacja</a></li></ol></nav>
+        <h1>Członkowie</h1>
+      <p class="lead">41 członków: okręgowe związki sportowe oraz kluby wiodące, które nie mają macierzystego okręgowego związku sportowego.</p>
+      </div>
+      <div class="page-stripe" aria-hidden="true"></div>
+    <nav class="tabs" aria-label="Federacja: zakładki">
+      <ul class="wrap">
+          <li><a href="../../federacja/">O federacji</a></li>
+          <li><a href="../../federacja/statut/">Statut</a></li>
+          <li><a href="../../federacja/czlonkowie/" aria-current="page">Członkowie</a></li>
+          <li><a href="../../federacja/wladze/">Władze</a></li>
+      </ul>
+    </nav>
+    </header>
+    <section class="block block--tight" aria-label="Lista członków">
+      <div class="wrap">
+        <div class="members-tools">
+          <div class="members-search">
+            <label for="members-q">Szukaj dyscypliny, związku lub miejscowości</label>
+            <input id="members-q" type="search" autocomplete="off" placeholder="np. judo, Zakopane">
+            <p id="members-status" class="muted" role="status" aria-live="polite"></p>
+          </div>
+          <p class="members-summary muted">30 członków ma siedzibę w&nbsp;Krakowie, a 11 – w&nbsp;innych miejscowościach Małopolski.</p>
+        </div>
+        <ul class="members members--full" id="members-list">
+          <li><strong>Akrobatyka sportowa</strong> <span>Małopolski Związek Akrobatyki Sportowej</span> <span class="addr">ul. Starowolska 10, 30-231 Kraków</span></li>
+          <li><strong>Badminton</strong> <span>Krakowski Okręgowy Związek Badmintona</span> <span class="addr">ul. Miechowity 1/60, 31-475 Kraków</span></li>
+          <li><strong>Biathlon</strong> <span>Biathlonowy Klub Sportowy Wojsko Polskie Kościelisko</span> <span class="addr">ul. Stanisława Nędzy-Kubińca 101, 34-511 Kościelisko</span></li>
+          <li><strong>Boks</strong> <span>Małopolski Związek Bokserski</span> <span class="addr">ul. Grażyny 6, 31-217 Kraków</span></li>
+          <li><strong>Brydż sportowy</strong> <span>Małopolski Związek Brydża Sportowego</span> <span class="addr">ul. Oleandry 1, 30-060 Kraków</span></li>
+          <li><strong>Gimnastyka</strong> <span>Okręgowy Związek Gimnastyczny w Krakowie</span> <span class="addr">ul. Mosiężnicza 1, 31-547 Kraków</span></li>
+          <li><strong>Hokej na lodzie</strong> <span>Małopolski Związek Hokeja na Lodzie</span> <span class="addr">ul. Parkowa 14, 34-400 Nowy Targ</span></li>
+          <li><strong>Hokej na lodzie</strong> <span>Uczniowski Klub Hokejowy Unia Oświęcim</span> <span class="addr">ul. Chemików 4, 32-600 Oświęcim</span></li>
+          <li><strong>Jeździectwo</strong> <span>Małopolski Związek Jeździecki</span> <span class="addr">ul. Moszyńskiego 9, 30-698 Kraków</span></li>
+          <li><strong>Judo</strong> <span>Krakowski Okręgowy Związek Judo</span> <span class="addr">ul. Jerzmanowskiego 34/23, 30-836 Kraków</span></li>
+          <li><strong>Ju-jitsu</strong> <span>Małopolski Związek Ju-Jitsu</span> <span class="addr">ul. Włoska 8 b/62, 30-638 Kraków</span></li>
+          <li><strong>Kajakarstwo</strong> <span>Małopolski Związek Kajakowy</span> <span class="addr">ul. Księcia Józefa 24 a, 30-206 Kraków</span></li>
+          <li><strong>Kajakarstwo</strong> <span>Nowosądecki Okręgowy Związek Kajakowy</span> <span class="addr">ul. Bema 25, 33-300 Nowy Sącz</span></li>
+          <li><strong>Karate</strong> <span>Małopolski Okręgowy Związek Karate</span> <span class="addr">ul. Kremerowska 3, 31-130 Kraków<span class="addr-extra">Adres do korespondencji: ul. Żwirki i Wigury 20, 34-600 Limanowa</span></span></li>
+          <li><strong>Karate tradycyjne</strong> <span>Małopolski Związek Karate Tradycyjnego</span> <span class="addr">ul. Racławicka 26, 30-075 Kraków</span></li>
+          <li><strong>Kolarstwo</strong> <span>Małopolski Związek Kolarski</span> <span class="addr">os. Zielone 25, 31-971 Kraków</span></li>
+          <li><strong>Koszykówka</strong> <span>Krakowski Okręgowy Związek Koszykówki</span> <span class="addr">os. Zgody 13 a, 31-950 Kraków</span></li>
+          <li><strong>Lekkoatletyka</strong> <span>Małopolski Okręgowy Związek Lekkiej Atletyki</span> <span class="addr">al. Jana Pawła II 78/015, 31-571 Kraków</span></li>
+          <li><strong>Łucznictwo</strong> <span>Małopolski Związek Łuczniczy</span> <span class="addr">ul. Stróża Rybna 19, 30-714 Kraków</span></li>
+          <li><strong>Łyżwiarstwo figurowe</strong> <span>Małopolski Okręgowy Związek Łyżwiarstwa Figurowego</span> <span class="addr">ul. Orłowskiego 60/3, 32-600 Oświęcim</span></li>
+          <li><strong>Łyżwiarstwo szybkie</strong> <span>Okręgowy Związek Łyżwiarstwa Szybkiego</span> <span class="addr">ul. Bronisława Czecha 1 b, 34-500 Zakopane</span></li>
+          <li><strong>Narciarstwo</strong> <span>Tatrzański Związek Narciarski</span> <span class="addr">ul. Bronisława Czecha 1, 34-500 Zakopane</span></li>
+          <li><strong>Orientacja sportowa</strong> <span>Małopolski Związek Orientacji Sportowej</span> <span class="addr">ul. Podchorążych 3, 30-084 Kraków</span></li>
+          <li><strong>Piłka nożna</strong> <span>Małopolski Związek Piłki Nożnej</span> <span class="addr">ul. Solskiego 1, 31-216 Kraków</span></li>
+          <li><strong>Piłka ręczna</strong> <span>Małopolski Związek Piłki Ręcznej</span> <span class="addr">os. Zgody 13 a, 31-950 Kraków</span></li>
+          <li><strong>Piłka siatkowa</strong> <span>Małopolski Związek Piłki Siatkowej</span> <span class="addr">os. Wysokie 22 c/2, 31-820 Kraków</span></li>
+          <li><strong>Pływanie</strong> <span>Małopolski Okręgowy Związek Pływacki</span> <span class="addr">ul. Piastowska 26 a pok.103, 30-070 Kraków</span></li>
+          <li><strong>Rugby</strong> <span>Małopolski Okręgowy Związek Rugby</span> <span class="addr">ul. Na Błoniach 7, 30-213 Kraków</span></li>
+          <li><strong>Saneczkarstwo</strong> <span>Małopolski Okręgowy Związek Sportów Saneczkowych</span> <span class="addr">ul. Jamnicka 81 a, 33-380 Nowy Sącz</span></li>
+          <li><strong>Strzelectwo sportowe</strong> <span>Małopolski Związek Strzelectwa Sportowego w Krakowie</span> <span class="addr">ul. Pomorska 2/222, 30-030 Kraków</span></li>
+          <li><strong>Szachy</strong> <span>Małopolski Związek Szachowy</span> <span class="addr">Al. Powstania Warszawskiego 6/65, 31-549 Kraków</span></li>
+          <li><strong>Szermierka</strong> <span>Małopolski Okręgowy Związek Szermierczy</span> <span class="addr">ul. Prusa 9/15, 30-109 Kraków</span></li>
+          <li><strong>Taekwon-do</strong> <span>Krakowska Akademia Taekwon-do</span> <span class="addr">ul. Wiśniowa 8/3, 31-426 Kraków</span></li>
+          <li><strong>Tenis</strong> <span>Małopolski Związek Tenisowy</span> <span class="addr">ul. Podchorążych 3, 30-084 Kraków</span></li>
+          <li><strong>Tenis stołowy</strong> <span>Krakowski Okręgowy Związek Tenisa Stołowego</span> <span class="addr">ul. Zarzecze 124 a, 30-134 Kraków</span></li>
+          <li><strong>Unihokej</strong> <span>Małopolski Okręgowy Związek Unihokeja</span> <span class="addr">ul. Podhalańska 6/53, 34-400 Nowy Targ</span></li>
+          <li><strong>Wioślarstwo</strong> <span>Okręgowy Związek Towarzystw Wioślarskich</span> <span class="addr">ul. Kościuszki 38, 30-105 Kraków</span></li>
+          <li><strong>Zapasy</strong> <span>Małopolski Okręgowy Związek Zapaśniczy</span> <span class="addr">ul. Mostowa 57, 32-400 Myślenice</span></li>
+          <li><strong>Żeglarstwo</strong> <span>Krakowski Okręgowy Związek Żeglarski</span> <span class="addr">ul. Stoczniowców 1, 30-709 Kraków</span></li>
+          <li><strong>Klub sportowy</strong> <span>Uczniowski Klub Sportowy Arcus Krynica</span> <span class="addr">ul. Nadbrzeżna 3, 33-380 Krynica-Zdrój</span></li>
+          <li><strong>Klub sportowy</strong> <span>Klub Sportowy Sportwise</span> <span class="addr">ul. Gołaśka 7/19, 30-619 Kraków</span></li>
+        </ul>
+        <p class="members-empty" hidden></p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="stripe" aria-hidden="true"></div>
+    <div class="wrap footer-inner">
+      <div>
+        <p class="footer-brand">Małopolska Federacja Sportu</p>
+        <p>ul. Śląska 5/1, 30-003 Kraków<br>NIP 675-12-19-067<br>
+          <a href="tel:+48504244576">504 244 576</a> · <a href="mailto:mfs@mfs.malopolska.pl">mfs@mfs.malopolska.pl</a></p>
+      </div>
+      <nav aria-label="Strona">
+        <h2 class="footer-title">Na stronie</h2>
+        <ul class="footer-cols">
+          <li><a href="../../aktualnosci/">Aktualności</a></li>
+          <li><a href="../../druki/">Druki</a></li>
+          <li><a href="../../druki/rodo/">RODO</a></li>
+          <li><a href="../../regulaminy/">Regulaminy</a></li>
+          <li><a href="../../wyniki/">Wyniki</a></li>
+          <li><a href="../../federacja/">Federacja</a></li>
+          <li><a href="../../kontakt/">Kontakt</a></li>
+          <li><a href="../../linki/">Przydatne linki</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Instytucje">
+        <h2 class="footer-title">Instytucje</h2>
+        <ul>
+          <li><a href="https://www.gov.pl/web/sport">Ministerstwo Sportu i Turystyki</a></li>
+          <li><a href="https://www.malopolska.pl/">Województwo Małopolskie</a></li>
+          <li><a href="https://www.olimpijski.pl/">Polski Komitet Olimpijski</a></li>
+          <li><a href="https://www.insp.waw.pl/">Instytut Sportu – Państwowy Instytut Badawczy</a></li>
+        </ul>
+      </nav>
+      <p class="footer-funding">Zadania federacji są dofinansowane ze środków Funduszu Rozwoju Kultury Fizycznej, którego dysponentem jest Minister Sportu i&nbsp;Turystyki, oraz z&nbsp;budżetu Województwa Małopolskiego.</p>
+      <p class="copyright">&copy; <span id="year">2026</span> Małopolska Federacja Sportu</p>
+    </div>
+  </footer>
+  <script src="../../js/main.js" defer></script>
+</body>
+</html>
