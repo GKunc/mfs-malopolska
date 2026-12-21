@@ -1,0 +1,18 @@
+/* Tylko w edytorze: zawsze jasne kolory (ciemny tryb dotyczy strony), bez przyklejonego nagłówka i animacji. */
+.editor-styles-wrapper {
+  --bg: #ffffff; --bg-alt: #f1f4f8; --text: #15233b; --muted: #4b5a70; --line: #d3dae4;
+  --link: #b8006a; --btn-bg: #15233b; --btn-text: #ffffff; --btn-hover: #b8006a;
+  --inverse-bg: #15233b; --inverse-text: #ffffff; --inverse-muted: #c3ccdb; --focus: #b8006a;
+  color-scheme: light;
+  background: var(--bg);
+  color: var(--text);
+}
+.editor-styles-wrapper .site-header { position: static; }
+.editor-styles-wrapper .lane-track { animation: none; }
+/* Tytuł strony nad treścią: z marginesem jak treść na stronie. */
+.editor-styles-wrapper .editor-post-title { padding-inline: var(--gutter); margin-block: 2rem 1.5rem; }
+/* Bez JS w edytorze przyciski nagłówka i wyszukiwarka członków byłyby ukryte. */
+.editor-styles-wrapper .header-actions,
+.editor-styles-wrapper .members-search { display: flex; }
+/* Menu jest w edytorze zawsze rozwinięte (jak bez JS), więc przycisk menu nie jest potrzebny. */
+.editor-styles-wrapper .menu-toggle { display: none; }

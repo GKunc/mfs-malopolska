@@ -1,0 +1,77 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"settings": {
+		"appearanceTools": false,
+		"useRootPaddingAwareAlignments": false,
+		"layout": {
+			"contentSize": "46rem",
+			"wideSize": "76rem"
+		},
+		"spacing": {
+			"blockGap": null,
+			"margin": false,
+			"padding": false,
+			"customSpacingSize": false,
+			"defaultSpacingSizes": false
+		},
+		"color": {
+			"custom": false,
+			"customDuotone": false,
+			"customGradient": false,
+			"defaultDuotone": false,
+			"defaultGradients": false,
+			"defaultPalette": false,
+			"duotone": [],
+			"gradients": [],
+			"palette": [
+				{ "slug": "granat", "name": "Granat", "color": "#15233b" },
+				{ "slug": "zielony", "name": "Zielony (KWM)", "color": "#8ac02a" },
+				{ "slug": "niebieski", "name": "Niebieski (KWJm, KWJ, KWMłd)", "color": "#2ec0f0" },
+				{ "slug": "magenta", "name": "Magenta (SSM)", "color": "#e6007e" },
+				{ "slug": "zolty", "name": "Żółty (ważne)", "color": "#ffc700" },
+				{ "slug": "bialy", "name": "Biały", "color": "#ffffff" }
+			]
+		},
+		"typography": {
+			"customFontSize": false,
+			"defaultFontSizes": false,
+			"dropCap": false,
+			"fontStyle": false,
+			"fontWeight": false,
+			"letterSpacing": false,
+			"lineHeight": false,
+			"textDecoration": false,
+			"textTransform": false,
+			"fontFamilies": [
+				{ "slug": "archivo", "name": "Archivo", "fontFamily": "\"Archivo\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif" }
+			],
+			"fontSizes": [
+				{ "slug": "maly", "name": "Mały", "size": "0.95rem" },
+				{ "slug": "duzy", "name": "Duży", "size": "1.3rem" }
+			]
+		},
+		"border": {
+			"color": false,
+			"radius": false,
+			"style": false,
+			"width": false
+		}
+	},
+	"styles": {
+		"elements": {
+			"button": {
+				"border": { "radius": "2px" },
+				"color": { "background": "var(--btn-bg)", "text": "var(--btn-text)" },
+				"typography": { "fontFamily": "inherit", "fontSize": "1.05rem", "fontWeight": "700", "lineHeight": "1.2" }
+			},
+			"link": {
+				"color": { "text": "var(--link)" }
+			}
+		}
+	},
+	"templateParts": [
+		{ "name": "header", "title": "Nagłówek", "area": "header" },
+		{ "name": "footer", "title": "Stopka", "area": "footer" }
+	]
+}

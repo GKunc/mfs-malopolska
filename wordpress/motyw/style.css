@@ -1,0 +1,13 @@
+/*
+Theme Name: Małopolska Federacja Sportu
+Description: Motyw blokowy strony MFS („Bieżnie”): nagłówek z menu, nagłówki podstron z okruszkami i zakładkami, listy dokumentów z typem i rozmiarem pliku, aktualności i tryb ciemny. Treść strony importuje się plikiem mfs-tresc.xml (Narzędzia → Import → WordPress).
+Version: 1.0.0
+Requires at least: 6.6
+Tested up to: 7.2
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: mfs
+*/
+
+/* Wygląd jest w assets/css/styles.css (ten sam co na stronie statycznej) i assets/css/wordpress.css (dopasowanie do bloków). */

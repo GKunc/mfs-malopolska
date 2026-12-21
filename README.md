@@ -3,6 +3,9 @@
 Nowa strona MFS (dawniej MZSKF) na motywie 1 („Bieżnie”): strona główna, wszystkie zakładki
 obecnej strony WordPress i aktualności z ostatnich 12 miesięcy. Strona statyczna, bez zależności.
 
+Ta sama strona jest też gotowa do przeniesienia do WordPressa, gdzie można ją dalej rozwijać w edytorze
+blokowym: zobacz [WordPress](#wordpress).
+
 ## Zakładki
 
 | Adres | Zawartość | Dawniej w WordPressie |
@@ -76,3 +79,69 @@ Podgląd lokalny:
 ```bash
 python3 -m http.server 4330
 ```
+
+## WordPress
+
+W `wordpress/` są dwa pliki do wgrania w panelu WordPressa:
+
+- `mfs-motyw.zip` – motyw blokowy „Małopolska Federacja Sportu” (wygląd motywu 1, tryb ciemny, menu, zakładki działów),
+- `mfs-tresc.xml` – treść do importu: 15 stron z zakładkami, 5 wpisów i 109 dokumentów (druki, regulaminy, wyniki).
+
+Źródła motywu są w `wordpress/motyw/`. Oba pliki buduje `tools/build_wordpress.py` z tej samej treści (`content/`)
+i tego samego CSS co stronę statyczną.
+
+### Instalacja
+
+Najlepiej na świeżej instalacji WordPressa 6.6 lub nowszego (albo na kopii testowej). Na stronie, która ma już
+strony o tych samych adresach (np. „Kontakt”), WordPress doda nowym stronom końcówkę `-2`.
+
+1. Ustawienia → Ogólne → Język witryny: Polski.
+2. Wygląd → Motywy → Dodaj motyw → Wyślij motyw: `mfs-motyw.zip`, potem Włącz.
+3. Narzędzia → Import → WordPress: Zainstaluj, potem „Włącz wtyczkę i uruchom importer”, plik `mfs-tresc.xml`.
+   - Autora przypisz do swojego konta.
+   - Zaznacz „Pobieranie i import plików załączników”: WordPress skopiuje 109 dokumentów (ok. 34 MB) z obecnego
+     serwera do biblioteki mediów i przełączy na nie linki. Bez tej opcji linki zostaną na starym serwerze.
+   - Jeśli import przerwie się w połowie (limit czasu na serwerze), uruchom go jeszcze raz: pominie to, co już jest.
+4. Wygląd → Konfiguracja MFS → Skonfiguruj stronę: strona główna i strona aktualności, adresy wpisów
+   `/aktualnosci/nazwa-wpisu/`, menu w nagłówku i stopce, strefa czasowa, format daty, kategoria „Komunikaty”.
+5. Usuń przykładowe treści WordPressa (wpis „Witaj, świecie!”, „Przykładowa strona”), żeby nie pojawiały się
+   w aktualnościach.
+6. Do czasu publikacji: Ustawienia → Czytanie → „Proś wyszukiwarki o nieindeksowanie tej witryny”.
+
+### Dalsza praca w WordPressie
+
+- **Strony** edytuje się w edytorze blokowym. Sekcje to bloki Grupa z klasami motywu (Blok → Zaawansowane →
+  Dodatkowe klasy CSS), więc wyglądają jak na stronie statycznej. 13 fragmentów, których nie da się złożyć ze
+  zwykłych bloków (np. dane do faktury, pasek dyscyplin, wyszukiwarka członków, adresy), to bloki „Własny HTML”.
+- **Zajawka** strony to tekst pod tytułem. Pole własne `opis` (albo zajawka) to opis dla wyszukiwarek.
+- **Zakładki działu** (np. Druki → KWM, KWJm…, SSM, RODO) powstają same z podstron: ustaw stronie „Element
+  nadrzędny” i „Kolejność”. Krótszą nazwę zakładki daje pole własne `etykieta_zakladki`, a nazwę działu
+  w okruszkach `etykieta_dzialu` (pola własne włącza się w edytorze: ⋮ → Preferencje → Ogólne → Pola własne).
+- **Dokumenty**: lista linków ze stylem „Dokumenty …” (Blok → Style) wygląda jak lista druków, z kolorem działu.
+  Przy linku do PDF, DOC, XLS itp. motyw sam dopisuje typ i rozmiar pliku („PDF · 276 kB”).
+- **Wzorce MFS** (Wstaw → Wzorce → MFS): sekcja dokumentów, dokument wyróżniony, karty programów, nota
+  o dofinansowaniu.
+- **Aktualności**: Wpisy → Dodaj wpis. Na stronie głównej są 4 najnowsze, wszystkie na stronie „Aktualności”.
+- **Menu**: Wygląd → Menu („Menu główne” w nagłówku, „Stopka”). Pozycja z klasą CSS `btn btn--small`
+  jest przyciskiem (jak „Kontakt”).
+- **Stopka i szablony**: Wygląd → Edytor. Kolory i czcionka są w `theme.json`, style w `assets/css/`.
+
+### Budowanie plików
+
+```bash
+python3 tools/build_wordpress.py
+```
+
+Gdy WordPress stoi w podkatalogu (np. `https://www.example.pl/wordpress`), linki między stronami muszą zawierać
+ten katalog:
+
+```bash
+python3 tools/build_wordpress.py --adres https://www.example.pl/wordpress
+```
+
+`--bez-plikow` pomija dokumenty w pliku importu (zostają linki do starego serwera). Nową wersję motywu wgrywa się
+jak pierwszą (Wyślij motyw), a WordPress zapyta, czy zastąpić obecną; treść stron zostaje. Pliku treści nie importuj ponownie
+po zmianach w WordPressie: od tej chwili treść żyje w WordPressie, a `content/` jest tylko punktem startowym.
+
+Na stronie głównej WordPress pokazuje 4 najnowsze wpisy, także „Wielkanoc 2026”, który strona statyczna ukrywa
+(`home: no`). Czcionka Archivo jest pobierana z Google Fonts, tak jak na stronie statycznej.

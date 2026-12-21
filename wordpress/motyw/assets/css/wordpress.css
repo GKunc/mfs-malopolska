@@ -1,0 +1,98 @@
+/* Dopasowanie stylów strony (styles.css) do znaczników bloków WordPressa.
+   Bloki: grupa = div/section z tymi samymi klasami co na stronie statycznej; listy kart (programy,
+   oś czasu, wyniki, regulaminy) są grupami zamiast ul/li; samodzielny link jest w akapicie. */
+
+/* ---------- Nagłówek: przyklejony także pod paskiem administracyjnym ---------- */
+.admin-bar .site-header { top: var(--wp-admin--admin-bar--height, 32px); }
+@media (max-width: 600px) { .admin-bar .site-header { top: 0; } }
+.site-header .wp-block-mfs-naglowek { margin: 0 auto; }
+
+/* ---------- Treść strony ---------- */
+/* Sekcje zaimportowanej treści mają pełną szerokość i własny .wrap. */
+.page-content > .alignfull { margin-block: 0; }
+/* Zwykła treść dopisana w edytorze (akapity, nagłówki, listy) ma szerokość i odstępy jak wpis. */
+.page-content > :where(:not(.alignfull)) { padding-inline: var(--gutter); margin-block: 0 1.15rem; font-size: 1.1rem; }
+.page-content > :where(:not(.alignfull)):first-child { margin-top: clamp(2rem, 5vw, 3.5rem); }
+.page-content > :where(:not(.alignfull)):last-child { margin-bottom: clamp(2.5rem, 6vw, 4.5rem); }
+.page-content > h2.wp-block-heading, .prose h2.wp-block-heading { font-size: clamp(1.6rem, 3vw, 2.1rem); margin-top: 2.25rem; margin-bottom: .9rem; }
+.page-content > h3.wp-block-heading, .prose h3.wp-block-heading { font-size: 1.35rem; margin-top: 1.75rem; margin-bottom: .7rem; }
+.page-content > ul.wp-block-list:not([class*="is-style-"]), .page-content > ol.wp-block-list { padding-left: calc(var(--gutter) + 1.4rem); }
+.page-content > ul.wp-block-list:not([class*="is-style-"]) { list-style: disc; }
+.page-content > ol.wp-block-list { list-style: decimal; }
+.page-content > .wp-block-list li { margin: .35rem 0; }
+.page-content > .wp-block-list li::marker { color: var(--link); }
+
+/* ---------- Przyciski (blok Przyciski) wyglądają jak .btn ---------- */
+.wp-block-buttons { display: flex; flex-wrap: wrap; gap: .75rem; }
+.wp-block-buttons .wp-block-button { margin: 0; }
+.wp-block-button .wp-block-button__link {
+  display: inline-flex; align-items: center; justify-content: center; gap: .6rem;
+  min-height: 3.1rem; padding: .7rem 1.35rem;
+  border: 2px solid var(--btn-bg); border-radius: 2px;
+  background: var(--btn-bg); color: var(--btn-text);
+  font: inherit; font-stretch: 88%; font-weight: 700; font-size: 1.05rem; line-height: 1.2;
+  text-decoration: none;
+}
+.wp-block-button .wp-block-button__link:hover { background: var(--btn-hover); border-color: var(--btn-hover); color: var(--btn-text); }
+.wp-block-button.is-style-outline .wp-block-button__link { background: transparent; color: var(--text); border-color: currentColor; padding: .7rem 1.35rem; }
+.wp-block-button.is-style-outline .wp-block-button__link:hover { background: var(--text); border-color: var(--text); color: var(--bg); }
+.feature-doc .wp-block-button .wp-block-button__link { background: var(--yellow); border-color: var(--yellow); color: var(--navy); }
+.feature-doc .wp-block-button .wp-block-button__link:hover { background: #fff; border-color: #fff; }
+.wp-block-button__link .filetype { border-color: currentColor; color: inherit; }
+.hero-actions.wp-block-buttons { margin-bottom: 1.5rem; }
+.feature-doc > .wp-block-buttons { align-self: end; }
+
+/* ---------- Karty programów: link na dole karty ---------- */
+.program > p:last-child:has(> a:only-child) { margin-top: auto; margin-bottom: 0; }
+.program > p:last-child > a:only-child { font-weight: 700; }
+.program > :last-child { margin-bottom: 0; }
+
+/* Nagłówek sekcji z linkiem obok tytułu (Aktualności na stronie głównej). */
+.block-head--row > p { margin: 0; }
+.training > div > p:last-child { margin-bottom: 0; }
+
+/* ---------- Listy dokumentów (styl bloku Lista „Dokumenty…”) ---------- */
+[class*="is-style-dokumenty"] a {
+  display: flex; align-items: baseline; gap: .7rem;
+  padding: .85rem 0; border-bottom: 1px solid var(--line);
+  color: var(--text); text-decoration: none; font-weight: 500; line-height: 1.35;
+}
+[class*="is-style-dokumenty"] a:hover { color: var(--link); text-decoration: underline; }
+[class*="is-style-dokumenty"] a::before { content: ""; flex: none; width: .62rem; height: .62rem; background: var(--mark, var(--text)); transform: translateY(-.05rem) skewX(-18deg); }
+.is-style-dokumenty-kwm { --mark: var(--green); }
+.is-style-dokumenty-kwj { --mark: var(--blue); }
+.is-style-dokumenty-ssm { --mark: var(--magenta); }
+.is-style-dokumenty-rodo { --mark: var(--yellow); }
+.doc-section > [class*="is-style-dokumenty"] { border-top: 3px solid var(--text); }
+.results [class*="is-style-dokumenty"] li:last-child a { border-bottom: 0; }
+
+/* ---------- Grupy zamiast elementów listy ---------- */
+.timeline > * { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 1.25rem; padding: 1.1rem 0; border-top: 1px solid var(--line); }
+.timeline > :last-child time { color: var(--link); }
+.timeline p { margin: 0; }
+.results > * { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: 1rem; border-bottom: 1px solid var(--line); }
+@media (min-width: 48rem) { .results > * { grid-template-columns: 7rem minmax(0, 1fr); } }
+.part-letter { margin: 0; }
+.part > div > :last-child { margin-bottom: 0; }
+
+/* ---------- Pytania (blok Szczegóły) ---------- */
+.wp-block-details summary { font-weight: 700; }
+.wp-block-details > p:last-child { margin-bottom: 1.25rem; }
+
+/* ---------- Lista aktualności (blok Pętla zapytania) ---------- */
+.news .wp-block-post-date { margin: 0; }
+.news .wp-block-post-title { margin: 0 0 .5rem; font-size: clamp(1.4rem, 2.4vw, 1.85rem); }
+.news .wp-block-post-excerpt { margin: 0; }
+.news .wp-block-post-excerpt__excerpt { margin: 0; }
+.news-pages { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.25rem; margin-top: 2rem; font-weight: 600; }
+.news-pages .page-numbers { display: inline-block; min-width: 2.2rem; padding: .3rem .5rem; text-align: center; }
+.news-pages .page-numbers.current { background: var(--text); color: var(--bg); }
+
+/* ---------- Wyszukiwarka na stronie 404 ---------- */
+.search-404 .wp-block-search__inside-wrapper { display: flex; gap: .5rem; }
+.search-404 .wp-block-search__input { flex: 1; min-height: 3.1rem; padding: .6rem .9rem; border: 2px solid var(--text); border-radius: 2px; background: var(--bg); color: var(--text); font: inherit; }
+.search-404 .wp-block-search__button { margin: 0; }
+.search-404 .wp-block-search__label { display: block; margin-bottom: .4rem; font-weight: 600; }
+
+/* ---------- Stopka (części szablonu) ---------- */
+.site-footer .footer-inner > div > :last-child { margin-bottom: 0; }
