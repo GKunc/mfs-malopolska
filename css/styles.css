@@ -1,31 +1,33 @@
 /* Małopolska Federacja Sportu – motyw 1 („Bieżnie”): strona główna i podstrony
-   One typeface (Archivo) in two widths: condensed for headings, normal for text.
+   Colours, typeface and logo follow the federation's brand book (Księga Znaku MFS): navy #192a67, magenta, cyan,
+   green and yellow; Saira Medium for headings, Regular for text, Semibold for bold text; slants of 12° as in the logo.
    The four brand colours mark content consistently:
    green = KWM, blue = KWJm/KWJ/KWMłd, magenta = SSM, yellow = important notice. */
 
 :root {
-  --green: #8ac02a;
-  --yellow: #ffc700;
-  --blue: #2ec0f0;
-  --magenta: #e6007e;
-  --navy: #15233b;           /* text on the coloured lanes, same in both themes */
+  --green: #88bc24;
+  --yellow: #fdc800;
+  --blue: #32bdef;
+  --magenta: #e5007e;
+  --navy: #192a67;           /* also the text on the coloured lanes, same in both themes */
+  --stripe: linear-gradient(90deg, var(--magenta) 0 25%, var(--blue) 25% 50%, var(--green) 50% 75%, var(--yellow) 75% 100%);
 
   --bg: #ffffff;
-  --bg-alt: #f1f4f8;
-  --text: #15233b;
-  --muted: #4b5a70;
-  --line: #d3dae4;
-  --link: #b8006a;
-  --btn-bg: #15233b;
+  --bg-alt: #f3f5fb;
+  --text: #192a67;
+  --muted: #4f5a82;
+  --line: #d5daea;
+  --link: #b80065;           /* brand magenta, darkened to stay readable as small text */
+  --btn-bg: #192a67;
   --btn-text: #ffffff;
-  --btn-hover: #b8006a;
-  --inverse-bg: #15233b;
+  --btn-hover: #b80065;
+  --inverse-bg: #192a67;
   --inverse-text: #ffffff;
-  --inverse-muted: #c3ccdb;
-  --focus: #b8006a;
+  --inverse-muted: #c5cce3;
+  --focus: #b80065;
+  --logo: url("../img/logo-poziom-tlo-jasne.svg");
 
-  --font: "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-display: "Archivo", "Arial Narrow", "Roboto Condensed", system-ui, sans-serif;
+  --font: "Saira", "Open Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --wrap: 76rem;
   --gutter: clamp(1rem, 4vw, 2.5rem);
   --block: clamp(3.5rem, 8vw, 6.5rem);
@@ -36,15 +38,17 @@
    It follows the system until the visitor picks a theme with the switch (html[data-theme]). Keep both dark blocks identical. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0c1628; --bg-alt: #111f37; --text: #edf1f7; --muted: #a8b4c7; --line: #26375a;
-    --link: #ff7cbf; --btn-bg: #ffc700; --btn-text: #0c1628; --btn-hover: #ffd84d;
-    --inverse-bg: #1a2c4d; --inverse-text: #ffffff; --inverse-muted: #c3ccdb; --focus: #ffc700;
+    --bg: #0b1230; --bg-alt: #121c47; --text: #eef1fa; --muted: #aab4d6; --line: #2b3a78;
+    --link: #ff7cbf; --btn-bg: #fdc800; --btn-text: #0b1230; --btn-hover: #ffd84d;
+    --inverse-bg: #192a67; --inverse-text: #ffffff; --inverse-muted: #c5cce3; --focus: #fdc800;
+    --logo: url("../img/logo-poziom-tlo-ciemne.svg");
   }
 }
 :root[data-theme="dark"] {
-  --bg: #0c1628; --bg-alt: #111f37; --text: #edf1f7; --muted: #a8b4c7; --line: #26375a;
-  --link: #ff7cbf; --btn-bg: #ffc700; --btn-text: #0c1628; --btn-hover: #ffd84d;
-  --inverse-bg: #1a2c4d; --inverse-text: #ffffff; --inverse-muted: #c3ccdb; --focus: #ffc700;
+  --bg: #0b1230; --bg-alt: #121c47; --text: #eef1fa; --muted: #aab4d6; --line: #2b3a78;
+  --link: #ff7cbf; --btn-bg: #fdc800; --btn-text: #0b1230; --btn-hover: #ffd84d;
+  --inverse-bg: #192a67; --inverse-text: #ffffff; --inverse-muted: #c5cce3; --focus: #fdc800;
+  --logo: url("../img/logo-poziom-tlo-ciemne.svg");
   color-scheme: dark;
 }
 :root[data-theme="light"] { color-scheme: light; }
@@ -74,23 +78,21 @@ address { font-style: normal; }
 .muted { color: var(--muted); }
 
 h1, h2, h3, h4 {
-  font-family: var(--font-display);
-  font-stretch: 72%;
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: -.005em;
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -.01em;
   margin: 0;
   text-wrap: balance;
 }
-h2 { font-size: clamp(2.25rem, 5vw, 3.75rem); }
-h3 { font-size: 1.5rem; line-height: 1.1; }
-h4 { font-size: 1.15rem; }
+h2 { font-size: clamp(1.85rem, 3.6vw, 2.75rem); }
+h3 { font-size: 1.35rem; line-height: 1.2; }
+h4 { font-size: 1.1rem; }
 
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
 
 .wrap { max-width: var(--wrap); margin-inline: auto; padding-inline: var(--gutter); }
 
-.skip-link { position: absolute; left: .5rem; top: -4rem; z-index: 30; padding: .6rem 1rem; background: var(--btn-bg); color: var(--btn-text); font-weight: 700; }
+.skip-link { position: absolute; left: .5rem; top: -4rem; z-index: 30; padding: .6rem 1rem; background: var(--btn-bg); color: var(--btn-text); font-weight: 600; }
 .skip-link:focus { top: .5rem; }
 
 /* ---------- Header ---------- */
@@ -100,10 +102,15 @@ h4 { font-size: 1.15rem; }
   border-bottom: 1px solid var(--line);
 }
 .header-inner { position: relative; display: flex; align-items: center; gap: 1rem; min-height: 4.5rem; flex-wrap: wrap; }
-.brand { display: flex; align-items: center; gap: .6rem; margin-right: auto; color: var(--text); text-decoration: none; }
-.brand-mark { width: 2.6rem; height: auto; flex: none; }
-.brand-name { display: flex; flex-direction: column; font-family: var(--font-display); font-stretch: 70%; font-weight: 800; font-size: 1.2rem; line-height: 1; }
-.brand-name span:last-child { font-weight: 600; }
+.brand { margin-right: auto; padding-block: .6rem; }
+/* The logo replaces the federation's name, which stays in the page as text. The file depends on the background (--logo).
+   Brand book: at least 120px wide, and clear space of a quarter of the mark's height on every side. */
+.brand-logo, .footer-brand {
+  display: block; width: clamp(9.5rem, 46vw, 13rem); aspect-ratio: 400.4 / 81.6;
+  background: var(--logo) no-repeat 0 50% / contain;
+  overflow: hidden; text-indent: 101%; white-space: nowrap;
+  print-color-adjust: exact; -webkit-print-color-adjust: exact;
+}
 
 .site-header nav { display: flex; align-items: center; gap: 1.4rem; flex-wrap: wrap; }
 .site-header nav a { color: var(--text); text-decoration: none; font-weight: 500; }
@@ -130,7 +137,7 @@ h4 { font-size: 1.15rem; }
     display: none; position: absolute; top: 100%; left: var(--gutter); right: var(--gutter);
     flex-direction: column; align-items: stretch; gap: 0; padding: .5rem;
     background: var(--bg); border: 1px solid var(--line); border-top: 4px solid var(--text);
-    box-shadow: 0 18px 40px rgba(21, 35, 59, .18);
+    box-shadow: 0 18px 40px rgba(25, 42, 103, .18);
   }
   .js .site-header.menu-open nav { display: flex; }
   .js .site-header nav a { padding: .8rem .75rem; }
@@ -148,7 +155,7 @@ h4 { font-size: 1.15rem; }
   min-height: 3.1rem; padding: .7rem 1.35rem;
   border: 2px solid var(--btn-bg); border-radius: 2px;
   background: var(--btn-bg); color: var(--btn-text);
-  font: inherit; font-stretch: 88%; font-weight: 700; font-size: 1.05rem; line-height: 1.2;
+  font: inherit; font-weight: 600; font-size: 1.05rem; line-height: 1.2;
   text-decoration: none; cursor: pointer;
 }
 .btn:hover { background: var(--btn-hover); border-color: var(--btn-hover); }
@@ -163,11 +170,9 @@ h4 { font-size: 1.15rem; }
   .hero-grid { grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); align-items: end; gap: 4rem; }
 }
 .hero h1 {
-  font-size: clamp(2.75rem, 6.4vw, 5.1rem);
-  font-stretch: 64%;
-  font-weight: 850;
-  line-height: .9;
-  letter-spacing: -.01em;
+  font-size: clamp(2.1rem, 4.7vw, 3.75rem);
+  line-height: 1.04;
+  letter-spacing: -.02em;
   margin-bottom: 1.75rem;
 }
 .lead { font-size: clamp(1.1rem, 1.6vw, 1.3rem); line-height: 1.5; max-width: 38rem; margin-bottom: 2rem; }
@@ -176,7 +181,20 @@ h4 { font-size: 1.15rem; }
 
 /* Coordinator desk: the three things coaches look for first. */
 .desk { border-top: 6px solid var(--text); background: var(--bg-alt); padding: 1.5rem 1.5rem 1.25rem; }
-.desk h2 { font-size: 1.75rem; margin-bottom: 1.1rem; }
+.desk h2 { font-size: 1.4rem; margin-bottom: 1.1rem; }
+/* The two arcs of the logo, enlarged as on the cover of the brand book: here they rise from the desk,
+   on sub-pages from the colour stripe. Only where there is free space beside the text. */
+.desk, .page-head > .wrap { position: relative; }
+@media (min-width: 78rem) {
+  .desk::before {
+    content: ""; position: absolute; right: 0; bottom: calc(100% + 6px); width: 112%; aspect-ratio: 143.9 / 75.6;
+    background: url("../img/luki.svg") no-repeat 0 100% / contain;
+  }
+  .page-head > .wrap::after {
+    content: ""; position: absolute; right: var(--gutter); bottom: 0; height: min(100% - 1.5rem, 12rem); aspect-ratio: 143.9 / 75.6;
+    background: url("../img/luki.svg") no-repeat 100% 100% / contain;
+  }
+}
 .desk dl > div { padding: .8rem 0; border-top: 1px solid var(--line); }
 .desk dt { font-size: .9rem; color: var(--muted); }
 .desk dd { font-weight: 600; font-size: 1.1rem; overflow-wrap: anywhere; }
@@ -194,21 +212,21 @@ h4 { font-size: 1.15rem; }
   flex: none; display: grid; place-items: center;
   width: clamp(3.2rem, 6vw, 4.4rem);
   background: var(--navy); color: #fff;
-  font-family: var(--font-display); font-stretch: 70%; font-weight: 800; font-size: clamp(1.5rem, 3vw, 2.25rem);
+  font-weight: 500; font-size: clamp(1.3rem, 2.4vw, 1.8rem);
 }
 .lane-view { flex: 1; min-width: 0; overflow: hidden; display: flex; align-items: center; }
 .lane-track { display: flex; width: max-content; animation: race var(--dur, 70s) linear infinite; }
 .lane-track ul { display: flex; align-items: center; }
 .lane-track li {
   display: flex; align-items: center; white-space: nowrap;
-  font-family: var(--font-display); font-stretch: 62%; font-weight: 800;
-  font-size: clamp(1.6rem, 4.2vw, 3rem); line-height: 1;
+  font-weight: 500;
+  font-size: clamp(1.35rem, 3.1vw, 2.15rem); line-height: 1;
   padding-left: clamp(1rem, 2.5vw, 2rem);
 }
 /* slanted bar between disciplines, echoing the logo mark */
 .lane-track li::after {
   content: ""; display: inline-block; width: .28em; height: .62em; margin-left: clamp(1rem, 2.5vw, 2rem);
-  background: currentColor; opacity: .3; transform: skewX(-18deg);
+  background: currentColor; opacity: .3; transform: skewX(-12deg);
 }
 .lane--1 .lane-track { --dur: 64s; }
 .lane--2 .lane-track { --dur: 80s; }
@@ -243,7 +261,7 @@ h4 { font-size: 1.15rem; }
   background: var(--bg-alt);
 }
 @media (min-width: 56rem) { .notice { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: center; gap: 3rem; } }
-.notice h2 { font-size: clamp(1.75rem, 3.4vw, 2.5rem); margin-bottom: .9rem; }
+.notice h2 { font-size: clamp(1.5rem, 2.7vw, 2rem); margin-bottom: .9rem; }
 .notice p { margin: 0; max-width: 34rem; }
 .notice-data address { font-size: 1.15rem; font-weight: 600; line-height: 1.5; margin-bottom: 1rem; }
 .copy-btn { display: none; }
@@ -259,15 +277,15 @@ h4 { font-size: 1.15rem; }
 .program--green { --c: var(--green); }
 .program--blue { --c: var(--blue); }
 .program--magenta { --c: var(--magenta); }
-.program-code { font-family: var(--font-display); font-stretch: 80%; font-weight: 700; font-size: 1rem; letter-spacing: .03em; color: var(--muted); margin-bottom: .5rem; }
-.program h3 { font-size: clamp(1.6rem, 2.6vw, 2rem); margin-bottom: .9rem; }
+.program-code { font-weight: 600; font-size: 1rem; letter-spacing: .03em; color: var(--muted); margin-bottom: .5rem; }
+.program h3 { font-size: clamp(1.3rem, 2vw, 1.55rem); margin-bottom: .9rem; }
 .program p:not(.program-code) { color: var(--muted); }
-.program a { margin-top: auto; font-weight: 700; }
+.program a { margin-top: auto; font-weight: 600; }
 
 /* ---------- Documents ---------- */
 .docs { display: grid; gap: 2.5rem; }
 @media (min-width: 56rem) { .docs { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; } }
-.doc-group h3 { font-size: 1.35rem; padding-bottom: .8rem; border-bottom: 3px solid var(--text); }
+.doc-group h3 { font-size: 1.25rem; padding-bottom: .8rem; border-bottom: 3px solid var(--text); }
 .doc-list a {
   display: flex; align-items: baseline; gap: .7rem;
   padding: .85rem 0; border-bottom: 1px solid var(--line);
@@ -275,7 +293,7 @@ h4 { font-size: 1.15rem; }
 }
 .doc-list a:hover { color: var(--link); text-decoration: underline; }
 /* Slanted mark before each document, echoing the logo bars; the list or item sets its colour. */
-.doc-list a::before { content: ""; flex: none; width: .62rem; height: .62rem; background: var(--mark, var(--text)); transform: translateY(-.05rem) skewX(-18deg); }
+.doc-list a::before { content: ""; flex: none; width: .62rem; height: .62rem; background: var(--mark, var(--text)); transform: translateY(-.05rem) skewX(-12deg); }
 .doc-list--green, .c-green { --mark: var(--green); }
 .doc-list--blue, .c-blue { --mark: var(--blue); }
 .doc-list--magenta, .c-magenta { --mark: var(--magenta); }
@@ -292,13 +310,13 @@ h4 { font-size: 1.15rem; }
 .training-lead { font-size: 1.15rem; color: var(--inverse-muted); max-width: 36rem; }
 .training-when { margin: 2rem 0 1.25rem; display: grid; gap: .3rem; }
 .training-label { color: var(--inverse-muted); font-size: .95rem; }
-.training-when time { font-family: var(--font-display); font-stretch: 66%; font-weight: 800; font-size: clamp(2rem, 4.5vw, 3.25rem); line-height: 1; color: var(--yellow); }
+.training-when time { font-weight: 500; font-size: clamp(1.6rem, 3.2vw, 2.3rem); line-height: 1.1; color: var(--yellow); }
 .training-place { font-weight: 600; }
 .block--inverse a { color: #fff; }
-.link-strong { font-weight: 700; }
-.training h3 { font-size: 1.35rem; margin-bottom: 1rem; padding-bottom: .8rem; border-bottom: 3px solid currentColor; }
+.link-strong { font-weight: 600; }
+.training h3 { font-size: 1.25rem; margin-bottom: 1rem; padding-bottom: .8rem; border-bottom: 3px solid currentColor; }
 .topics li { display: flex; gap: .85rem; align-items: baseline; padding: .8rem 0; border-bottom: 1px solid rgba(255, 255, 255, .18); font-size: 1.1rem; }
-.topics li::before { content: ""; flex: none; width: .55rem; height: .9rem; background: var(--c); transform: skewX(-18deg) translateY(.08rem); }
+.topics li::before { content: ""; flex: none; width: .55rem; height: .9rem; background: var(--c); transform: skewX(-12deg) translateY(.08rem); }
 .topics li:nth-child(4n+1) { --c: var(--green); }
 .topics li:nth-child(4n+2) { --c: var(--yellow); }
 .topics li:nth-child(4n+3) { --c: var(--blue); }
@@ -309,8 +327,8 @@ h4 { font-size: 1.15rem; }
 .news li:last-child { border-bottom: 1px solid var(--line); }
 @media (min-width: 48rem) { .news li { grid-template-columns: 11rem minmax(0, 1fr); gap: 2rem; } }
 .news time { display: flex; flex-direction: column; color: var(--muted); font-size: .9rem; line-height: 1.25; }
-.news .day { font-family: var(--font-display); font-stretch: 66%; font-weight: 800; font-size: 2.75rem; line-height: .95; color: var(--text); }
-.news h2, .news h3 { font-size: clamp(1.4rem, 2.4vw, 1.85rem); margin-bottom: .5rem; }
+.news .day { font-weight: 500; font-size: 2.25rem; line-height: 1; color: var(--text); }
+.news h2, .news h3 { font-size: clamp(1.25rem, 2vw, 1.5rem); margin-bottom: .5rem; }
 .news h2 a, .news h3 a { color: var(--text); text-decoration: none; }
 .news h2 a:hover, .news h3 a:hover { color: var(--link); text-decoration: underline; text-decoration-thickness: 2px; }
 .news p { margin: 0; color: var(--muted); max-width: 44rem; }
@@ -329,7 +347,7 @@ h4 { font-size: 1.15rem; }
 .js .members-search { display: grid; }
 .members { display: grid; column-gap: 2rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); }
 .members li { display: grid; align-content: start; gap: .1rem; padding: .9rem 0; border-top: 1px solid var(--line); line-height: 1.35; }
-.members strong { font-family: var(--font-display); font-stretch: 74%; font-weight: 800; font-size: 1.3rem; line-height: 1.1; }
+.members strong { font-weight: 500; font-size: 1.15rem; line-height: 1.2; }
 .members .city { color: var(--muted); font-size: .9rem; }
 .members li[hidden] { display: none; }
 .members-empty { padding: 1.5rem 0; font-size: 1.1rem; }
@@ -337,14 +355,15 @@ h4 { font-size: 1.15rem; }
 /* ---------- About ---------- */
 .about { display: grid; gap: 3.5rem; }
 @media (min-width: 60rem) { .about { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 5rem; } }
-.about h3 { font-size: 1.6rem; margin-bottom: 1.25rem; }
+.about h3 { font-size: 1.4rem; margin-bottom: 1.25rem; }
 .timeline li { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 1.25rem; padding: 1.1rem 0; border-top: 1px solid var(--line); }
-.timeline time { font-family: var(--font-display); font-stretch: 68%; font-weight: 800; font-size: 1.6rem; line-height: 1.1; }
+.timeline time { font-weight: 500; font-size: 1.3rem; line-height: 1.2; }
 .timeline li:last-child time { color: var(--link); }
 .timeline p { margin: 0; }
 .board h3 { margin-bottom: .35rem; }
 .board h4 { margin: 1.75rem 0 .5rem; }
 .board dl > div { display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); gap: 1rem; padding: .6rem 0; border-top: 1px solid var(--line); }
+@media (max-width: 26rem) { .board dl > div { grid-template-columns: minmax(0, 1fr); gap: .1rem; } }
 .board dt { color: var(--muted); }
 .board dd { font-weight: 600; }
 
@@ -356,7 +375,7 @@ details:last-child { border-bottom: 1px solid var(--line); }
 summary {
   display: flex; justify-content: space-between; gap: 1rem; align-items: baseline;
   padding: 1.15rem 0; cursor: pointer; list-style: none;
-  font-weight: 700; font-size: 1.15rem; line-height: 1.35;
+  font-weight: 600; font-size: 1.15rem; line-height: 1.35;
 }
 summary::-webkit-details-marker { display: none; }
 summary::after { content: "+"; flex: none; font-size: 1.6rem; line-height: 1; font-weight: 400; color: var(--link); }
@@ -367,7 +386,7 @@ details p { margin: 0 0 1.25rem; max-width: 42rem; color: var(--muted); }
 .contact { display: grid; gap: 3rem; }
 @media (min-width: 60rem) { .contact { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 4rem; } }
 .contact-main address { font-size: 1.3rem; line-height: 1.45; margin-bottom: .75rem; }
-.contact-main address strong { font-family: var(--font-display); font-stretch: 72%; font-size: 1.75rem; }
+.contact-main address strong { font-weight: 500; font-size: 1.45rem; }
 .contact-list > div { padding: .85rem 0; border-top: 1px solid var(--line); }
 .contact-list dt { font-size: .9rem; color: var(--muted); }
 .contact-list dd { font-weight: 600; overflow-wrap: anywhere; }
@@ -376,7 +395,7 @@ details p { margin: 0 0 1.25rem; max-width: 42rem; color: var(--muted); }
 .people { display: grid; gap: 2rem; }
 @media (min-width: 44rem) { .people { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .team { border-top: 4px solid var(--text); padding-top: 1rem; }
-.team h2, .team h3 { font-size: 1.45rem; margin-bottom: .5rem; }
+.team h2, .team h3 { font-size: 1.3rem; margin-bottom: .5rem; }
 .contact-main h2 { margin-bottom: 1.25rem; }
 .contact-more { margin: 1.25rem 0 0; }
 .team-reach { display: grid; gap: .1rem; font-weight: 600; margin-bottom: .5rem; overflow-wrap: anywhere; }
@@ -385,15 +404,13 @@ details p { margin: 0 0 1.25rem; max-width: 42rem; color: var(--muted); }
 .people-note { grid-column: 1 / -1; margin: 0; font-size: .95rem; }
 
 /* ---------- Footer ---------- */
-.site-footer { background: var(--navy); color: #fff; }
-:root[data-theme="dark"] .site-footer { background: #070e1b; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .site-footer { background: #070e1b; } }
-.stripe { height: 8px; background: linear-gradient(90deg, var(--green) 0 25%, var(--yellow) 25% 50%, var(--blue) 50% 75%, var(--magenta) 75% 100%); }
+.site-footer { --logo: url("../img/logo-poziom-tlo-ciemne.svg"); background: var(--navy); color: #fff; }
+.stripe { height: 8px; background: var(--stripe); }
 .footer-inner { display: grid; gap: 2rem; padding-top: 3rem; padding-bottom: 2.5rem; }
 @media (min-width: 52rem) { .footer-inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
 @media (min-width: 64rem) { .footer-inner { grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 4fr); } }
-.footer-brand { font-family: var(--font-display); font-stretch: 70%; font-weight: 800; font-size: 1.75rem; line-height: 1; margin-bottom: .75rem; }
-.site-footer p { color: #c3ccdb; }
+.footer-brand { width: 15rem; margin-bottom: 1.5rem; }
+.site-footer p { color: var(--inverse-muted); }
 .site-footer a { color: #fff; }
 .footer-title { font-size: 1.15rem; margin-bottom: .75rem; }
 .site-footer li { padding: .2rem 0; }
@@ -411,11 +428,9 @@ details p { margin: 0 0 1.25rem; max-width: 42rem; color: var(--muted); }
 .page-head > .wrap { padding-top: clamp(1.5rem, 4vw, 2.75rem); padding-bottom: clamp(1.75rem, 4vw, 2.75rem); }
 .page-head h1 {
   max-width: 20ch;
-  font-size: clamp(2.5rem, 6vw, 4.5rem);
-  font-stretch: 64%;
-  font-weight: 850;
-  line-height: .92;
-  letter-spacing: -.01em;
+  font-size: clamp(2rem, 4.4vw, 3.4rem);
+  line-height: 1.05;
+  letter-spacing: -.02em;
 }
 .page-head .lead { margin: 1.1rem 0 0; max-width: 44rem; }
 .page-meta { margin: 1rem 0 0; color: var(--muted); font-weight: 600; }
@@ -423,7 +438,7 @@ details p { margin: 0 0 1.25rem; max-width: 42rem; color: var(--muted); }
 .crumbs li + li::before { content: "/"; margin-right: .5rem; }
 .crumbs a { color: var(--muted); }
 .crumbs a:hover { color: var(--link); }
-.page-stripe { height: 8px; background: linear-gradient(90deg, var(--green) 0 25%, var(--yellow) 25% 50%, var(--blue) 50% 75%, var(--magenta) 75% 100%); }
+.page-stripe { height: 8px; background: var(--stripe); }
 
 /* Tabs (zakładki) of a section. Each tab has a slanted bar like the logo: the programme colours
    for Druki (KWM green, KWJm blue, SSM magenta, RODO yellow). */
@@ -435,7 +450,7 @@ details p { margin: 0 0 1.25rem; max-width: 42rem; color: var(--muted); }
   border-bottom: 4px solid transparent; color: var(--text); text-decoration: none;
   font-weight: 600; white-space: nowrap;
 }
-.tabs a::before { content: ""; flex: none; width: .5rem; height: .85rem; background: var(--c, var(--text)); transform: skewX(-18deg); }
+.tabs a::before { content: ""; flex: none; width: .5rem; height: .85rem; background: var(--c, var(--text)); transform: skewX(-12deg); }
 .tabs li:nth-child(2) a { --c: var(--green); }
 .tabs li:nth-child(3) a { --c: var(--blue); }
 .tabs li:nth-child(4) a { --c: var(--magenta); }
@@ -450,7 +465,7 @@ details p { margin: 0 0 1.25rem; max-width: 42rem; color: var(--muted); }
   .doc-section { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); }
   .doc-section-head { position: sticky; top: 6.5rem; align-self: start; }
 }
-.doc-section-head h2 { font-size: clamp(1.6rem, 2.6vw, 2.1rem); margin-bottom: .6rem; }
+.doc-section-head h2 { font-size: clamp(1.4rem, 2.1vw, 1.7rem); margin-bottom: .6rem; }
 .doc-section-head p { margin: 0; max-width: 28rem; color: var(--muted); }
 .doc-section > .doc-list, .results { border-top: 3px solid var(--text); }
 
@@ -460,7 +475,7 @@ details p { margin: 0 0 1.25rem; max-width: 42rem; color: var(--muted); }
 /* The one document to read first, or the main link of a page. */
 .feature-doc { display: grid; gap: 1.5rem; padding: clamp(1.5rem, 4vw, 2.5rem); background: var(--inverse-bg); color: var(--inverse-text); }
 @media (min-width: 56rem) { .feature-doc { grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 3rem; } }
-.feature-doc h2 { font-size: clamp(1.75rem, 3.4vw, 2.6rem); margin-bottom: .9rem; }
+.feature-doc h2 { font-size: clamp(1.5rem, 2.7vw, 2.05rem); margin-bottom: .9rem; }
 .feature-doc p { margin: 0; max-width: 46rem; color: var(--inverse-muted); }
 .feature-doc .program-code { margin-bottom: .7rem; color: var(--yellow); }
 .feature-doc .btn { gap: .6rem; background: var(--yellow); border-color: var(--yellow); color: var(--navy); }
@@ -471,7 +486,7 @@ details p { margin: 0 0 1.25rem; max-width: 42rem; color: var(--muted); }
 @media (min-width: 52rem) { .programs.programs--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (min-width: 72rem) { .programs.programs--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .program--yellow { --c: var(--yellow); }
-.program-links h2 { font-size: clamp(1.45rem, 2.2vw, 1.75rem); line-height: 1.05; margin-bottom: .6rem; }
+.program-links h2 { font-size: clamp(1.25rem, 1.8vw, 1.45rem); line-height: 1.15; margin-bottom: .6rem; }
 .program-links h2 a { margin: 0; color: var(--text); text-decoration: none; }
 .program-links h2 a:hover { color: var(--link); text-decoration: underline; text-decoration-thickness: 2px; }
 
@@ -482,21 +497,22 @@ details p { margin: 0 0 1.25rem; max-width: 42rem; color: var(--muted); }
 .part--green { --c: var(--green); }
 .part--blue { --c: var(--blue); }
 .part--magenta { --c: var(--magenta); }
-.part-letter { flex: none; font-family: var(--font-display); font-stretch: 62%; font-weight: 850; font-size: 5rem; line-height: .8; color: var(--c); }
+.part-letter { flex: none; font-weight: 500; font-size: 4.25rem; line-height: .8; color: var(--c); }
 .part .program-code { margin-bottom: .4rem; }
-.part h2 { font-size: clamp(1.4rem, 2.2vw, 1.75rem); line-height: 1.08; }
+.part h2 { font-size: clamp(1.2rem, 1.8vw, 1.4rem); line-height: 1.18; }
 .part h2 a { color: var(--text); text-decoration: none; }
 .part h2 a:hover { color: var(--link); text-decoration: underline; text-decoration-thickness: 2px; }
 .page-note { max-width: 46rem; margin: 2rem 0 0; color: var(--muted); }
 
 /* Wyniki: archive by year. */
 .results > li { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: 1rem; border-bottom: 1px solid var(--line); }
+@media (max-width: 26rem) { .results > li { grid-template-columns: minmax(0, 1fr); gap: 0; } }
 @media (min-width: 48rem) { .results > li { grid-template-columns: 7rem minmax(0, 1fr); } }
-.results-year { padding-top: .7rem; font-size: 1.9rem; font-stretch: 66%; }
+.results-year { padding-top: .8rem; font-size: 1.55rem; }
 .results .doc-list li:last-child a { border-bottom: 0; }
 
 /* Federacja */
-.section-title { font-size: 1.75rem; margin-bottom: 1.25rem; }
+.section-title { font-size: 1.5rem; margin-bottom: 1.25rem; }
 .about .board h2 { margin-bottom: 1.25rem; }
 
 /* Członkowie: the full list with addresses. */
@@ -509,8 +525,8 @@ details p { margin: 0 0 1.25rem; max-width: 42rem; color: var(--muted); }
 /* ---------- Post ---------- */
 .prose { max-width: 46rem; font-size: 1.1rem; overflow-wrap: break-word; }
 .prose p, .prose ul, .prose ol, .prose figure { margin: 0 0 1.15rem; }
-.prose h2 { font-size: clamp(1.6rem, 3vw, 2.1rem); margin: 2.25rem 0 .9rem; }
-.prose h3 { font-size: 1.35rem; margin: 1.75rem 0 .7rem; }
+.prose h2 { font-size: clamp(1.4rem, 2.5vw, 1.75rem); margin: 2.25rem 0 .9rem; }
+.prose h3 { font-size: 1.25rem; margin: 1.75rem 0 .7rem; }
 .prose ul, .prose ol { padding-left: 1.4rem; }
 .prose ul { list-style: disc; }
 .prose ol { list-style: decimal; }
@@ -530,14 +546,14 @@ details p { margin: 0 0 1.25rem; max-width: 42rem; color: var(--muted); }
 @media (min-width: 52rem) { .post-nav-inner { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
 .post-nav-newer, .post-nav-older {
   display: grid; gap: .25rem; color: var(--text); text-decoration: none;
-  font-family: var(--font-display); font-stretch: 74%; font-weight: 800; font-size: 1.35rem; line-height: 1.15;
+  font-weight: 500; font-size: 1.2rem; line-height: 1.25;
 }
-.post-nav-newer span, .post-nav-older span { font-family: var(--font); font-stretch: 100%; font-weight: 500; font-size: .9rem; color: var(--muted); }
+.post-nav-newer span, .post-nav-older span { font-weight: 500; font-size: .9rem; color: var(--muted); }
 .post-nav-newer:hover, .post-nav-older:hover { color: var(--link); text-decoration: underline; text-decoration-thickness: 2px; }
 @media (min-width: 52rem) { .post-nav-older { grid-column: 2; text-align: right; } }
-.post-nav-all { grid-column: 1 / -1; font-weight: 700; }
+.post-nav-all { grid-column: 1 / -1; font-weight: 600; }
 
 /* ---------- Links ---------- */
 .link-list { max-width: 48rem; border-top: 3px solid var(--text); }
 .link-list li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem 1rem; padding: 1rem 0; border-bottom: 1px solid var(--line); }
-.link-list a { font-weight: 700; font-size: 1.15rem; }
+.link-list a { font-weight: 600; font-size: 1.15rem; }

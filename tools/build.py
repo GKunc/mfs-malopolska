@@ -159,7 +159,7 @@ def head(title, description, root):
   <script>(function(d){{d.classList.add('js');try{{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t)}}catch(e){{}}}})(document.documentElement)</script>
   <title>{esc(title)}</title>
   <meta name="description" content="{esc(description)}">{robots}
-  <meta name="theme-color" content="#15233b">
+  <meta name="theme-color" content="#192a67">
   <link rel="icon" href="{root}favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="{SITE}">
@@ -168,7 +168,7 @@ def head(title, description, root):
   <meta property="og:description" content="{esc(description)}">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,400..900&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wght@400..600&amp;display=swap">
   <link rel="stylesheet" href="{root}css/styles.css">
 </head>
 <body>
@@ -192,13 +192,7 @@ def header(root, section, path):
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="{link(root, '')}"{home_current} aria-label="{SITE} – strona główna">
-        <svg class="brand-mark" viewBox="0 0 46 40" width="46" height="40" aria-hidden="true">
-          <path d="M4 34 12 6h5L9 34z" fill="#8ac02a"/>
-          <path d="M13 34 21 6h5l-8 28z" fill="#ffc700"/>
-          <path d="M22 34 30 6h5l-8 28z" fill="#2ec0f0"/>
-          <path d="M31 34 39 6h5l-8 28z" fill="#e6007e"/>
-        </svg>
-        <span class="brand-name"><span>Małopolska</span> <span>Federacja Sportu</span></span>
+        <span class="brand-logo">{SITE}</span>
       </a>
       <nav id="site-nav" aria-label="Główna">
 {nav}

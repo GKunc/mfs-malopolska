@@ -25,11 +25,11 @@
 			"duotone": [],
 			"gradients": [],
 			"palette": [
-				{ "slug": "granat", "name": "Granat", "color": "#15233b" },
-				{ "slug": "zielony", "name": "Zielony (KWM)", "color": "#8ac02a" },
-				{ "slug": "niebieski", "name": "Niebieski (KWJm, KWJ, KWMłd)", "color": "#2ec0f0" },
-				{ "slug": "magenta", "name": "Magenta (SSM)", "color": "#e6007e" },
-				{ "slug": "zolty", "name": "Żółty (ważne)", "color": "#ffc700" },
+				{ "slug": "granat", "name": "Granat", "color": "#192a67" },
+				{ "slug": "zielony", "name": "Zielony (KWM)", "color": "#88bc24" },
+				{ "slug": "niebieski", "name": "Niebieski (KWJm, KWJ, KWMłd)", "color": "#32bdef" },
+				{ "slug": "magenta", "name": "Magenta (SSM)", "color": "#e5007e" },
+				{ "slug": "zolty", "name": "Żółty (ważne)", "color": "#fdc800" },
 				{ "slug": "bialy", "name": "Biały", "color": "#ffffff" }
 			]
 		},
@@ -44,7 +44,7 @@
 			"textDecoration": false,
 			"textTransform": false,
 			"fontFamilies": [
-				{ "slug": "archivo", "name": "Archivo", "fontFamily": "\"Archivo\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif" }
+				{ "slug": "saira", "name": "Saira", "fontFamily": "\"Saira\", \"Open Sans\", system-ui, -apple-system, \"Segoe UI\", Roboto, sans-serif" }
 			],
 			"fontSizes": [
 				{ "slug": "maly", "name": "Mały", "size": "0.95rem" },
@@ -63,7 +63,7 @@
 			"button": {
 				"border": { "radius": "2px" },
 				"color": { "background": "var(--btn-bg)", "text": "var(--btn-text)" },
-				"typography": { "fontFamily": "inherit", "fontSize": "1.05rem", "fontWeight": "700", "lineHeight": "1.2" }
+				"typography": { "fontFamily": "inherit", "fontSize": "1.05rem", "fontWeight": "600", "lineHeight": "1.2" }
 			},
 			"link": {
 				"color": { "text": "var(--link)" }

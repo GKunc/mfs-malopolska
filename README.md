@@ -41,6 +41,7 @@ nie edytuj ręcznie: zmień treść i zbuduj stronę ponownie.
 - `content/pliki.json` – rozmiar i dostępność podlinkowanych dokumentów. Generator dopisuje przy każdym
   linku typ i rozmiar pliku („PDF · 276 kB”), a link do usuniętego pliku zamienia na „plik niedostępny”.
 - `css/styles.css`, `js/main.js`, `favicon.svg` – wygląd i skrypty (tryb ciemny, menu, wyszukiwarka członków).
+- `img/` – logo MFS (wersja pozioma na jasne i ciemne tło) i łuki z logo.
 
 ```bash
 python3 tools/build.py
@@ -61,6 +62,20 @@ python3 tools/build.py
 ```
 
 Import bierze wpisy z ostatnich 12 miesięcy; `--od 2025-01-01` przesuwa tę granicę.
+
+## Identyfikacja wizualna
+
+Logo, kolory i krój pisma są z Księgi Znaku MFS:
+
+- **Logo** w nagłówku i stopce to pliki SVG „postać cyfrowa, kolor, poziom” z przyciętym marginesem. Na ciemnym tle
+  (tryb ciemny, stopka) jest wersja z białym napisem. Minimalna szerokość to 120 px.
+- **Kolory**: granat `#192A67`, magenta `#E5007E`, cyan `#32BDEF`, zielony `#88BC24`, żółty `#FDC800`.
+  Linki mają ciemniejszą magentę `#B80065`, bo mały tekst w `#E5007E` na szarym tle jest za mało czytelny.
+- **Krój**: Saira – Medium w nagłówkach, Regular w tekście, Semibold jako pogrubienie. Ukośne znaczniki mają 12°, jak logo.
+- **Łuki** przy tytułach stron pochodzą z okładki Księgi Znaku.
+
+Kolory zmienia się na początku `css/styles.css`, a dla WordPressa także w `wordpress/motyw/theme.json`
+i `wordpress/motyw/assets/css/edytor.css`.
 
 ## Pliki do pobrania
 
@@ -144,4 +159,4 @@ jak pierwszą (Wyślij motyw), a WordPress zapyta, czy zastąpić obecną; treś
 po zmianach w WordPressie: od tej chwili treść żyje w WordPressie, a `content/` jest tylko punktem startowym.
 
 Na stronie głównej WordPress pokazuje 4 najnowsze wpisy, także „Wielkanoc 2026”, który strona statyczna ukrywa
-(`home: no`). Czcionka Archivo jest pobierana z Google Fonts, tak jak na stronie statycznej.
+(`home: no`). Czcionka Saira jest pobierana z Google Fonts, tak jak na stronie statycznej.

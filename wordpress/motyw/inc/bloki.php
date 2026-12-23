@@ -165,13 +165,7 @@ function mfs_blok_naglowek( $atrybuty, $tresc, $blok ) {
 	?>
 <div <?php echo get_block_wrapper_attributes( array( 'class' => 'wrap header-inner' ) ); ?>>
       <a class="brand" href="<?php echo esc_url( home_url( '/' ) ); ?>"<?php echo is_front_page() ? ' aria-current="page"' : ''; ?> aria-label="<?php echo esc_attr( $nazwa ); ?> – strona główna">
-        <svg class="brand-mark" viewBox="0 0 46 40" width="46" height="40" aria-hidden="true">
-          <path d="M4 34 12 6h5L9 34z" fill="#8ac02a"/>
-          <path d="M13 34 21 6h5l-8 28z" fill="#ffc700"/>
-          <path d="M22 34 30 6h5l-8 28z" fill="#2ec0f0"/>
-          <path d="M31 34 39 6h5l-8 28z" fill="#e6007e"/>
-        </svg>
-        <span class="brand-name"><span>Małopolska</span> <span>Federacja Sportu</span></span>
+        <span class="brand-logo"><?php echo esc_html( $nazwa ); ?></span>
       </a>
       <nav id="site-nav" aria-label="Główna"><?php echo $linki; // Zbudowane wyżej z escapowanych części. ?>
 

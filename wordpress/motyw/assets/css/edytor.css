@@ -1,8 +1,9 @@
 /* Tylko w edytorze: zawsze jasne kolory (ciemny tryb dotyczy strony), bez przyklejonego nagłówka i animacji. */
 .editor-styles-wrapper {
-  --bg: #ffffff; --bg-alt: #f1f4f8; --text: #15233b; --muted: #4b5a70; --line: #d3dae4;
-  --link: #b8006a; --btn-bg: #15233b; --btn-text: #ffffff; --btn-hover: #b8006a;
-  --inverse-bg: #15233b; --inverse-text: #ffffff; --inverse-muted: #c3ccdb; --focus: #b8006a;
+  --bg: #ffffff; --bg-alt: #f3f5fb; --text: #192a67; --muted: #4f5a82; --line: #d5daea;
+  --link: #b80065; --btn-bg: #192a67; --btn-text: #ffffff; --btn-hover: #b80065;
+  --inverse-bg: #192a67; --inverse-text: #ffffff; --inverse-muted: #c5cce3; --focus: #b80065;
+  --logo: url("../img/logo-poziom-tlo-jasne.svg");
   color-scheme: light;
   background: var(--bg);
   color: var(--text);

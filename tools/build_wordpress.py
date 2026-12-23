@@ -6,7 +6,7 @@
     python3 tools/build_wordpress.py --bez-plikow                               # documents stay on the old server
 
 Output (in wordpress/):
-  mfs-motyw.zip   the theme: wordpress/motyw/ plus css/styles.css, js/main.js and favicon.svg of the static site,
+  mfs-motyw.zip   the theme: wordpress/motyw/ plus css/styles.css, js/main.js, img/ and favicon.svg of the static site,
                   file sizes for document links and the block patterns defined below
   mfs-tresc.xml   pages (with parent pages, so the section tabs work), the posts in content/aktualnosci/
                   and the linked documents as attachments; WordPress downloads them during import
@@ -27,10 +27,8 @@ import html
 import json
 import re
 import shutil
-import struct
 import sys
 import zipfile
-import zlib
 from datetime import date, datetime
 from html.parser import HTMLParser
 from pathlib import Path
@@ -593,38 +591,6 @@ def pattern_php(slug, title, description, source):
             f' * Description: {description}\n * Viewport Width: 1280\n */\n?>\n{markup}\n')
 
 
-def png(width, height, pixel):
-    """A small PNG writer (RGB) for the theme screenshot."""
-    rows = bytearray()
-    for y in range(height):
-        rows.append(0)
-        for x in range(width):
-            rows.extend(pixel(x, y))
-
-    def chunk(kind, data):
-        return struct.pack('>I', len(data)) + kind + data + struct.pack('>I', zlib.crc32(kind + data) & 0xffffffff)
-    return (b'\x89PNG\r\n\x1a\n' + chunk(b'IHDR', struct.pack('>IIBBBBB', width, height, 8, 2, 0, 0, 0))
-            + chunk(b'IDAT', zlib.compress(bytes(rows), 9)) + chunk(b'IEND', b''))
-
-
-def screenshot():
-    """1200×900: the logo's four slanted bars on navy with the brand stripe, like the site header."""
-    navy, colours = (21, 35, 59), [(138, 192, 42), (255, 199, 0), (46, 192, 240), (230, 0, 126)]
-    w, h = 1200, 900
-
-    def pixel(x, y):
-        if y >= h - 40:
-            return colours[min(3, x * 4 // w)]
-        if 250 <= y < 650:
-            shift = (650 - y) * 0.29  # slant of the logo bars
-            for i, colour in enumerate(colours):
-                left = 380 + i * 120 + shift
-                if left <= x < left + 70:
-                    return colour
-        return navy
-    return png(w, h, pixel)
-
-
 def build_theme(files):
     target = BUILD_DIR / THEME_SLUG
     if target.exists():
@@ -632,13 +598,13 @@ def build_theme(files):
     shutil.copytree(THEME_SRC, target)
     shutil.copy(ROOT / 'css' / 'styles.css', target / 'assets' / 'css' / 'styles.css')
     shutil.copy(ROOT / 'js' / 'main.js', target / 'assets' / 'js' / 'main.js')
+    shutil.copytree(ROOT / 'img', target / 'assets' / 'img')
     shutil.copy(ROOT / 'favicon.svg', target / 'assets' / 'favicon.svg')
     sizes = {url: v['size'] for url, v in build.FILES.items() if v.get('status') == 200 and v.get('size')}
     (target / 'assets' / 'pliki.json').write_text(json.dumps(sizes, indent=1, sort_keys=True), encoding='utf-8')
     (target / 'patterns').mkdir(exist_ok=True)
     for slug, title, description, source in PATTERNS:
         (target / 'patterns' / f'{slug}.php').write_text(pattern_php(slug, title, description, source), encoding='utf-8')
-    (target / 'screenshot.png').write_bytes(screenshot())
     archive = WP / 'mfs-motyw.zip'
     with zipfile.ZipFile(archive, 'w', zipfile.ZIP_DEFLATED) as z:
         for f in sorted(target.rglob('*')):

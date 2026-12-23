@@ -9,8 +9,8 @@
 
 defined( 'ABSPATH' ) || exit;
 
-const MFS_WERSJA = '1.0.0';
-const MFS_FONTY  = 'https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..100,400..900&display=swap';
+const MFS_WERSJA = '1.1.0';
+const MFS_FONTY  = 'https://fonts.googleapis.com/css2?family=Saira:wght@400..600&display=swap';
 
 require __DIR__ . '/inc/bloki.php';
 require __DIR__ . '/inc/pliki.php';
@@ -51,7 +51,7 @@ function mfs_style_i_skrypty() {
 add_action( 'wp_head', 'mfs_skrypt_trybu', 1 );
 function mfs_skrypt_trybu() {
 	echo "<script>(function(d){d.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')d.setAttribute('data-theme',t)}catch(e){}})(document.documentElement)</script>\n";
-	echo '<meta name="theme-color" content="#15233b">' . "\n";
+	echo '<meta name="theme-color" content="#192a67">' . "\n";
 	if ( ! has_site_icon() ) {
 		printf( '<link rel="icon" href="%s" type="image/svg+xml">' . "\n", esc_url( get_theme_file_uri( 'assets/favicon.svg' ) ) );
 	}

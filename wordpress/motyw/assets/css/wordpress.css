@@ -14,8 +14,8 @@
 .page-content > :where(:not(.alignfull)) { padding-inline: var(--gutter); margin-block: 0 1.15rem; font-size: 1.1rem; }
 .page-content > :where(:not(.alignfull)):first-child { margin-top: clamp(2rem, 5vw, 3.5rem); }
 .page-content > :where(:not(.alignfull)):last-child { margin-bottom: clamp(2.5rem, 6vw, 4.5rem); }
-.page-content > h2.wp-block-heading, .prose h2.wp-block-heading { font-size: clamp(1.6rem, 3vw, 2.1rem); margin-top: 2.25rem; margin-bottom: .9rem; }
-.page-content > h3.wp-block-heading, .prose h3.wp-block-heading { font-size: 1.35rem; margin-top: 1.75rem; margin-bottom: .7rem; }
+.page-content > h2.wp-block-heading, .prose h2.wp-block-heading { font-size: clamp(1.4rem, 2.5vw, 1.75rem); margin-top: 2.25rem; margin-bottom: .9rem; }
+.page-content > h3.wp-block-heading, .prose h3.wp-block-heading { font-size: 1.25rem; margin-top: 1.75rem; margin-bottom: .7rem; }
 .page-content > ul.wp-block-list:not([class*="is-style-"]), .page-content > ol.wp-block-list { padding-left: calc(var(--gutter) + 1.4rem); }
 .page-content > ul.wp-block-list:not([class*="is-style-"]) { list-style: disc; }
 .page-content > ol.wp-block-list { list-style: decimal; }
@@ -30,7 +30,7 @@
   min-height: 3.1rem; padding: .7rem 1.35rem;
   border: 2px solid var(--btn-bg); border-radius: 2px;
   background: var(--btn-bg); color: var(--btn-text);
-  font: inherit; font-stretch: 88%; font-weight: 700; font-size: 1.05rem; line-height: 1.2;
+  font: inherit; font-weight: 600; font-size: 1.05rem; line-height: 1.2;
   text-decoration: none;
 }
 .wp-block-button .wp-block-button__link:hover { background: var(--btn-hover); border-color: var(--btn-hover); color: var(--btn-text); }
@@ -44,7 +44,7 @@
 
 /* ---------- Karty programów: link na dole karty ---------- */
 .program > p:last-child:has(> a:only-child) { margin-top: auto; margin-bottom: 0; }
-.program > p:last-child > a:only-child { font-weight: 700; }
+.program > p:last-child > a:only-child { font-weight: 600; }
 .program > :last-child { margin-bottom: 0; }
 
 /* Nagłówek sekcji z linkiem obok tytułu (Aktualności na stronie głównej). */
@@ -58,7 +58,7 @@
   color: var(--text); text-decoration: none; font-weight: 500; line-height: 1.35;
 }
 [class*="is-style-dokumenty"] a:hover { color: var(--link); text-decoration: underline; }
-[class*="is-style-dokumenty"] a::before { content: ""; flex: none; width: .62rem; height: .62rem; background: var(--mark, var(--text)); transform: translateY(-.05rem) skewX(-18deg); }
+[class*="is-style-dokumenty"] a::before { content: ""; flex: none; width: .62rem; height: .62rem; background: var(--mark, var(--text)); transform: translateY(-.05rem) skewX(-12deg); }
 .is-style-dokumenty-kwm { --mark: var(--green); }
 .is-style-dokumenty-kwj { --mark: var(--blue); }
 .is-style-dokumenty-ssm { --mark: var(--magenta); }
@@ -71,17 +71,18 @@
 .timeline > :last-child time { color: var(--link); }
 .timeline p { margin: 0; }
 .results > * { display: grid; grid-template-columns: 4.5rem minmax(0, 1fr); gap: 1rem; border-bottom: 1px solid var(--line); }
+@media (max-width: 26rem) { .results > * { grid-template-columns: minmax(0, 1fr); gap: 0; } }
 @media (min-width: 48rem) { .results > * { grid-template-columns: 7rem minmax(0, 1fr); } }
 .part-letter { margin: 0; }
 .part > div > :last-child { margin-bottom: 0; }
 
 /* ---------- Pytania (blok Szczegóły) ---------- */
-.wp-block-details summary { font-weight: 700; }
+.wp-block-details summary { font-weight: 600; }
 .wp-block-details > p:last-child { margin-bottom: 1.25rem; }
 
 /* ---------- Lista aktualności (blok Pętla zapytania) ---------- */
 .news .wp-block-post-date { margin: 0; }
-.news .wp-block-post-title { margin: 0 0 .5rem; font-size: clamp(1.4rem, 2.4vw, 1.85rem); }
+.news .wp-block-post-title { margin: 0 0 .5rem; font-size: clamp(1.25rem, 2vw, 1.5rem); }
 .news .wp-block-post-excerpt { margin: 0; }
 .news .wp-block-post-excerpt__excerpt { margin: 0; }
 .news-pages { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.25rem; margin-top: 2rem; font-weight: 600; }
